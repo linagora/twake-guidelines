@@ -89,6 +89,7 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-figma-mockups` | Figma mockups | Library Twake instances only, colours and spacing bound to its variables, its text styles and icons, an audit before handing over |
 | `twake-decisions` | All projects | Only the decisions a person took go in `docs/decisions.md` (not a bug fix, nor what the diff already says), append-only, in the commit that applies them, with a category, who decided and the source; searched before asking or proposing |
 | `twake-ux` | UI of every Twake app | Design team rules: destructive actions in the theme's red, last in menus, Undo snackbar or confirmation dialog; contrast theme as a platform setting; open questions for the designer |
+| `twake-drive-release` | Twake Drive releases | Prepare and publish first beta, subsequent beta, and final stable releases through GitHub Actions and cozy-app-publish |
 
 ### Planned
 
