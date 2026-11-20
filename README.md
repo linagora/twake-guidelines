@@ -88,6 +88,7 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-bender-scripts` | Bender instance administration | Agent never calls the Bender API nor sees a token: writes curl scripts (app updates, source changes, context and instance flags) the user runs and pastes back |
 | `twake-figma-mockups` | Figma mockups | Library Twake instances only, colours and spacing bound to its variables, its text styles and icons, an audit before handing over |
 | `twake-decisions` | All projects | Only the decisions a person took go in `docs/decisions.md` (not a bug fix, nor what the diff already says), append-only, in the commit that applies them, with a category, who decided and the source; searched before asking or proposing |
+| `twake-ux` | UI of every Twake app | Design team rules: destructive actions in the theme's red, last in menus, Undo snackbar or confirmation dialog; contrast theme as a platform setting; open questions for the designer |
 
 ### Planned
 
@@ -176,6 +177,7 @@ twake-guidelines/
 │   └── twake-bender-scripts/SKILL.md
 │   └── twake-figma-mockups/SKILL.md
 │   └── twake-decisions/SKILL.md
+│   └── twake-ux/SKILL.md
 ├── README.md
 └── LICENSE
 ```
