@@ -1,0 +1,32 @@
+name: Skill static checks
+
+on:
+  pull_request:
+    paths:
+      - 'skills/**'
+      - '.github/workflows/skill-checks.yml'
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate skills with SkillEvaluator
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install SkillEvaluator
+        run: uv tool install --python 3.13 "skillevaluator==1.2.1"
+
+      # Security scan is skipped for now, see issue #93.
+      - name: Validate skills
+        run: >
+          skillevaluator validate ./skills --tiers 1 --no-llm
+          --skip dependency,security --min-score 70
+          -r cli -o "$RUNNER_TEMP/skill-reports"
