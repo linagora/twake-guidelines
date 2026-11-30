@@ -2265,6 +2265,8 @@ Follow `twake-git-conventions`. Never bundle multiple projects.
 ---
 
 
+## Prune tests
+
 Prune every test that guards no behavior.
 
 **1. Find what each test depends on**
