@@ -4,6 +4,8 @@ description: Use when asked to prune, clean up or trim tests, or when a suite ha
 argument-hint: "[optional path]"
 ---
 
+# Prune tests
+
 Prune every test that guards no behavior.
 
 **1. Find what each test depends on**
