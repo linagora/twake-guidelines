@@ -1,6 +1,6 @@
 ---
 name: migrate-to-twake-mui
-description: Use when migrating one cozy-ui component to twake-mui / twake-ui (MUI v4 to MUI v9), or when the user runs /migrate-to-twake-mui <ComponentName>. Covers the theme overrides, the Storybook + Argos stories ported from the cozy-ui doc, and the single-component commit and PR.
+description: Use when migrating one cozy-ui component to twake-mui / twake-ui (MUI v4 to MUI v9), or when the user runs /migrate-to-twake-mui with a component name. Covers the theme overrides, the Storybook + Argos stories ported from the cozy-ui doc, and the single-component commit and PR.
 ---
 
 # Migrate a cozy-ui component to twake-mui
