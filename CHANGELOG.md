@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.27.1](https://github.com/linagora/twake-guidelines/compare/v0.27.0...v0.27.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **migrate-to-twake-mui:** Remove XML tag from description ([462fc6b](https://github.com/linagora/twake-guidelines/commit/462fc6b3322965411adf02e64ed6e6d203f116d6))
+* **twake-prune-tests:** Add top-level heading ([73a2351](https://github.com/linagora/twake-guidelines/commit/73a23512b8a219afe164358be4a2722db9bc30c9))
+
 ## [0.27.0](https://github.com/linagora/twake-guidelines/compare/v0.26.0...v0.27.0) (2026-11-26)
 
 
