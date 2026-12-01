@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.2](https://github.com/linagora/twake-guidelines/compare/v0.27.1...v0.27.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **twake-typescript-conventions:** Drop template literal from catch example ([1225646](https://github.com/linagora/twake-guidelines/commit/12256460a2643d2c89b546a7da2902275998f75f))
+
 ## [0.27.1](https://github.com/linagora/twake-guidelines/compare/v0.27.0...v0.27.1) (2026-11-30)
 
 
