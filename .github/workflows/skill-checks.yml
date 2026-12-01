@@ -5,6 +5,7 @@ on:
     paths:
       - 'skills/**'
       - '.github/workflows/skill-checks.yml'
+      - '.github/skillspector-baselines/**'
   push:
     branches: [main]
 
@@ -24,9 +25,21 @@ jobs:
       - name: Install SkillEvaluator
         run: uv tool install --python 3.13 "skillevaluator==1.2.1"
 
-      # Security scan is skipped for now, see issue #93.
       - name: Validate skills
         run: >
           skillevaluator validate ./skills --tiers 1 --no-llm
-          --skip dependency,security --min-score 70
+          --skip security --min-score 70
           -r cli -o "$RUNNER_TEMP/skill-reports"
+
+      # A skill's reviewed findings live in .github/skillspector-baselines/<skill>.yaml.
+      - name: Scan skills for security findings
+        run: |
+          for skill in skills/*/; do
+            name=$(basename "$skill")
+            baseline=".github/skillspector-baselines/$name.yaml"
+            args=()
+            if [ -f "$baseline" ]; then args=(--skillspector-baseline "$baseline"); fi
+            skillevaluator tier1 "$skill" --no-llm --checks security,dependency "${args[@]}" \
+              -r cli -o "$RUNNER_TEMP/skill-security/$name" || failed=1
+          done
+          exit "${failed:-0}"

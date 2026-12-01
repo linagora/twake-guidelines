@@ -1,0 +1,6 @@
+version: 2
+rules:
+  - id: "TM1"
+    path: "SKILL.md"
+    message: "*git push --force*"
+    reason: "The line names plain --force to forbid it."

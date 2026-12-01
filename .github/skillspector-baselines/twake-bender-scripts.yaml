@@ -1,0 +1,10 @@
+version: 2
+rules:
+  - id: "SC2"
+    path: "SKILL.md"
+    message: "*curl scripts*"
+    reason: "The skill writes curl scripts that the user reviews and runs."
+  - id: "TM1"
+    path: "SKILL.md"
+    message: "*DELETE /instances/*"
+    reason: "Documents the Bender admin API, including its DELETE route."
