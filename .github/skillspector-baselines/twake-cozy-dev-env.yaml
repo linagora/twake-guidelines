@@ -1,0 +1,6 @@
+version: 2
+rules:
+  - id: "PE3"
+    path: "SKILL.md"
+    message: "*.env*"
+    reason: "Explains where local dev variables are set; no secret is read."

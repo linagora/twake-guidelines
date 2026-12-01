@@ -1,0 +1,6 @@
+version: 2
+rules:
+  - id: "MP3"
+    path: "SKILL.md"
+    message: "*corrupt state*"
+    reason: "Corrupt state is listed as an example of when to throw."
