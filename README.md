@@ -6,9 +6,7 @@ Install once per project and your agent automatically follows Twake conventions.
 Works with:
 
 - [**Claude Code**](https://docs.claude.com/en/docs/claude-code/overview) — via the native plugin system, with per-skill auto-triggering.
-- [**OpenCode**](https://opencode.ai) — via the standard `AGENTS.md` / `opencode.json` mechanism.
-
-Other agents that honor `AGENTS.md` (Codex CLI and similar) can also point at the `AGENTS.md` file at the root of this repo.
+- [**OpenCode**](https://opencode.ai) — via its plugin system, with per-skill auto-triggering.
 
 ## Install
 
@@ -46,24 +44,9 @@ Add to your global `~/.config/opencode/opencode.json` or a project's `opencode.j
 
 OpenCode will auto-trigger the relevant skill based on what you are working on (a React file triggers `twake-react-conventions`, a commit triggers `twake-git-conventions`, and so on). No manual activation needed.
 
-**Alternative: aggregate rules file**
-
-If you prefer a single rule without the plugin, point `instructions` at the raw `AGENTS.md`:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "instructions": [
-    "https://raw.githubusercontent.com/linagora/twake-guidelines/main/AGENTS.md"
-  ]
-}
-```
-
-OpenCode will fetch the aggregated rule file on every session and apply it to all requests.
-
 **Alternative: selective rules loading**
 
-Replace the aggreagated rules file URL with the specific files you want:
+Without the plugin, point `instructions` at the specific files you want:
 
 ```json
 {
@@ -73,15 +56,6 @@ Replace the aggreagated rules file URL with the specific files you want:
     "https://raw.githubusercontent.com/linagora/twake-guidelines/main/skills/twake-git-conventions/SKILL.md"
   ]
 }
-```
-
-### Other agents
-
-Any agent that reads `AGENTS.md` at the repo root can pick up the aggregated rules. Either commit a copy to your project (`curl ... > AGENTS.md`) or use a git submodule:
-
-```bash
-git submodule add https://github.com/linagora/twake-guidelines.git .twake-guidelines
-ln -s .twake-guidelines/AGENTS.md AGENTS.md
 ```
 
 ## What's included
@@ -120,7 +94,7 @@ ln -s .twake-guidelines/AGENTS.md AGENTS.md
 
 Each skill lives in `skills/<name>/SKILL.md` with YAML frontmatter (`name`, `description`). The `description` field decides when Claude Code auto-triggers the skill — be specific about the trigger context.
 
-A skill too large for one file can keep supporting material in `skills/<name>/references/`, and link to it with a plain relative path (`references/foo.md`). Only `SKILL.md` is aggregated, so the generator rewrites those paths to raw URLs in `AGENTS.md`, where there is no `skills/` directory to resolve them against.
+A skill too large for one file can keep supporting material in `skills/<name>/references/`, and link to it with a plain relative path (`references/foo.md`).
 
 ### What should go here?
 
@@ -133,16 +107,6 @@ It is about using correctly libraries (correct usage of cozy-client, cozy-ui, tw
 It is related to a particular _repository_ (like how to run tests in twake-drive, architecture of twake-drive) .
 
 **It goes in the repository itself.**
-
-### After editing any skill, regenerate `AGENTS.md`
-
-```bash
-./scripts/gen-agents.sh
-```
-
-The script concatenates every `skills/*/SKILL.md` into `AGENTS.md`, stripping YAML frontmatter, demoting headings by one level, and rewriting `references/` paths to raw URLs. Fenced code blocks are left alone throughout. It has no dependencies (pure Bash + `awk`). Commit the regenerated `AGENTS.md` alongside the skill change.
-
-Do not hand-edit `AGENTS.md` — changes there will be overwritten on the next regeneration.
 
 ## Commands
 
@@ -185,9 +149,6 @@ twake-guidelines/
 │   └── twake-bender-scripts/SKILL.md
 │   └── twake-figma-mockups/SKILL.md
 │   └── twake-decisions/SKILL.md
-├── AGENTS.md                   # Generated aggregate for OpenCode / other AGENTS.md consumers
-├── scripts/
-│   └── gen-agents.sh           # Regenerates AGENTS.md from skills/
 ├── README.md
 └── LICENSE
 ```

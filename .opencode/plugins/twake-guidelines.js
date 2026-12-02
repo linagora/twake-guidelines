@@ -3,8 +3,7 @@
  *
  * Registers the package's skills/ directory with OpenCode's native skill
  * discovery, so every skills/<name>/SKILL.md becomes an auto-triggered skill
- * (selected by its frontmatter `description`) without symlinks, config edits,
- * or loading the aggregated AGENTS.md into every session.
+ * (selected by its frontmatter `description`) without symlinks or config edits.
  */
 
 import path from 'path'
