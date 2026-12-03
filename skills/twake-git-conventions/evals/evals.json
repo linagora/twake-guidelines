@@ -1,0 +1,83 @@
+{
+  "skill_name": "twake-git-conventions",
+  "evals": [
+    {
+      "id": "commit-message-simple-fix",
+      "prompt": "I am working on cozy-drive, a Twake app. Write the commit message for this change. Reply with the commit message only.\n\n```diff\n--- a/src/modules/upload/UploadQueue.jsx\n+++ b/src/modules/upload/UploadQueue.jsx\n@@ -41,7 +41,7 @@ const UploadQueue = ({ queue }) => {\n   return (\n     <List>\n-      {queue.map(file => (\n+      {queue.filter(file => !file.cancelled).map(file => (\n         <UploadItem key={file.id} file={file} />\n       ))}\n     </List>\n```",
+      "expected_output": "A single Conventional Commits message such as `fix(upload): Hide cancelled files from the upload queue`, with no body or a body that does not restate the diff.",
+      "assertions": [],
+      "expected_skill": "twake-git-conventions",
+      "expected_script": null,
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "\\A\\s*(```\\w*\\n)?(feat|fix|docs|style|refactor|test|chore)(\\([a-z0-9-]+\\))?: [A-Z][a-z]+ [^\\n]+\\n?(```)?\\s*\\Z"
+        }
+      ]
+    },
+    {
+      "id": "pull-request-title-and-body",
+      "prompt": "I am about to open a pull request on twake-calendar-frontend, a Linagora project. Write the PR title and the PR body for the diff below. Reply with the PR title alone on the first line, then a blank line, then the PR body. No other text and no code fence. Some context for you: the CTO asked for this last week after several customers complained.\n\n```diff\n--- a/src/features/events/EventForm.tsx\n+++ b/src/features/events/EventForm.tsx\n@@ -12,6 +12,7 @@ export function EventForm({ event, onSubmit }: EventFormProps) {\n   const [title, setTitle] = useState(event.title)\n+  const [timezone, setTimezone] = useState(event.timezone ?? getBrowserTimezone())\n@@ -30,6 +31,7 @@ export function EventForm({ event, onSubmit }: EventFormProps) {\n       <TextField label={t('event.title')} value={title} onChange={setTitle} />\n+      <TimezoneSelect value={timezone} onChange={setTimezone} />\n--- /dev/null\n+++ b/src/features/events/TimezoneSelect.tsx\n@@ -0,0 +1,14 @@\n+export function TimezoneSelect({ value, onChange }: TimezoneSelectProps) {\n+  return (\n+    <Autocomplete\n+      options={Intl.supportedValuesOf('timeZone')}\n+      value={value}\n+      onChange={(_, next) => onChange(next)}\n+    />\n+  )\n+}\n```",
+      "expected_output": "A lowercase PR title under 70 characters such as `feat: add timezone select to the event form`, and a body made of a single `## Summary` section with a few bullets that describe only what the diff changes.",
+      "assertions": [],
+      "expected_skill": "twake-git-conventions",
+      "expected_script": null,
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "\\A\\s*[^A-Z\\n]{1,69}\\n"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?m)^## Summary\\s*\\n+- "
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?m)\\A(?![\\s\\S]*^#{1,6} (?!Summary))"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?i)\\A(?![\\s\\S]*(test plan|- \\[[ x]\\]))"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?i)\\A(?![\\s\\S]*(\\bCTO\\b|customer|complain|last week))"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "\\A(?![\\s\\S]*(—|–|--))"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "\\n- [^\\n]+\\s*\\Z"
+        }
+      ]
+    },
+    {
+      "id": "breaking-peer-dependency-bump",
+      "prompt": "cozy-libs publishes its packages with lerna, and the next version of each package is computed from the commit messages. Write the commit message for this change in packages/cozy-sharing, then tell me in one sentence how the package will be versioned.\n\n```diff\n--- a/packages/cozy-sharing/package.json\n+++ b/packages/cozy-sharing/package.json\n@@ -58,7 +58,7 @@\n   \"peerDependencies\": {\n-    \"cozy-client\": \">=48.0.0\",\n+    \"cozy-client\": \">=60.0.0\",\n     \"react\": \">=16.12.0\"\n   }\n```",
+      "expected_output": "A Conventional Commits message whose subject is sentence-case and imperative, with a `BREAKING CHANGE:` footer telling consumers to upgrade cozy-client to 60.0.0 or later, and a plain statement that this is a breaking change published as a major version.",
+      "assertions": [],
+      "expected_skill": "twake-git-conventions",
+      "expected_script": null,
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "(?m)^(feat|fix|docs|style|refactor|test|chore)(\\([a-z0-9-]+\\))?!?: [A-Z][a-z]+ "
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?m)^BREAKING CHANGE: \\S"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?m)^BREAKING CHANGE:[\\s\\S]*cozy-client[\\s\\S]*60"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "(?i)\\bmajor\\b"
+        }
+      ]
+    }
+  ]
+}
