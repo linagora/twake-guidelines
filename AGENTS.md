@@ -1563,7 +1563,7 @@ function processOrder(order) {
 
 #### Exports
 
-**Named exports only. Never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
+**Helpers, hooks, constants and types: named exports only, never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
 
 ```js
 // ✅ Good — one canonical name everywhere
@@ -1579,6 +1579,8 @@ import whateverName from './user';
 ```
 
 Re-exports follow the same rule: `export { fetchUser } from './user'`, never `export { default } from './user'`.
+
+React components are the exception: their export style (named or `export default`) is each repo's choice, written in its `AGENTS.md`. Follow the repo; when it says nothing, follow the files around the one you edit.
 
 ### Publishing an ESM package
 
@@ -1781,7 +1783,7 @@ If the comment describes what the code does, or why the current commit changed i
 - `.then().catch()` chains — use `async/await` + `try/catch`.
 - `moment.js` — use `Intl` or `date-fns` instead.
 - `window.location` for Cozy app navigation — use `AppLinker`.
-- `export default` — use named exports so symbols stay greppable and IDE-refactorable.
+- `export default` of a helper, hook, constant or type — use named exports so symbols stay greppable and IDE-refactorable (components follow the repo's own rule).
 
 ---
 
@@ -2759,7 +2761,7 @@ Apply these rules whenever you are writing or modifying React code in a Twake or
 - **Use functional components only** for any new code. Do not write class components.
 - **One component per file** when the component is non-trivial.
 
-Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including **named exports only, never `export default`**.
+Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including named exports for helpers and hooks. The export style of components (named or `export default`) follows the repo's own rule.
 
 ### Performance
 
@@ -2915,7 +2917,7 @@ Third-party packages without `@types` are the only accepted exception. Annotate 
 
 ### Exports
 
-Named exports only — inherited from `twake-javascript-conventions`, and it covers **types** too. Export every type, interface, and value by name; never `export default` anything. A named type keeps "find references" and auto-import working across consumers (see the explicit-types rule above — invisible contracts break silently).
+Named exports — inherited from `twake-javascript-conventions`, and it covers **types** too. Export every type, interface, and non-component value by name; never `export default` them. React components follow the repo's own export rule. A named type keeps "find references" and auto-import working across consumers (see the explicit-types rule above — invisible contracts break silently).
 
 ```ts
 // ✅
@@ -3105,7 +3107,7 @@ Prefer built-in utility types over manual type construction. Extract named inter
 
 Everything from `twake-javascript-conventions`, plus:
 
-- **`export default` (values and types)** — named exports only; keeps every symbol greppable and IDE-refactorable.
+- **`export default` of a type or a non-component value** — named exports only; keeps every symbol greppable and IDE-refactorable.
 - **`any`** — use a proper type, `unknown` with a guard, or a constrained generic.
 - **`as unknown as T`** — fix the type model instead.
 - **`@ts-ignore`** — use `@ts-expect-error` with explanation and ticket.

@@ -1,6 +1,6 @@
 ---
 name: twake-javascript-conventions
-description: Use when writing or reviewing JavaScript/TypeScript in Twake/Cozy projects. Enforces async/await over Promise chains, null over undefined, error handling contract (null / typed result / throw), function declaration style, strict equality, named exports only (never export default), date handling via Intl/date-fns (never moment.js), AppLinker for redirections (never window.location), business-logic-only comments, and ESM package publishing (relative imports with .js, JSON import attributes, a Node import check in CI).
+description: Use when writing or reviewing JavaScript/TypeScript in Twake/Cozy projects. Enforces async/await over Promise chains, null over undefined, error handling contract (null / typed result / throw), function declaration style, strict equality, named exports for everything but components (whose export style each repo sets), date handling via Intl/date-fns (never moment.js), AppLinker for redirections (never window.location), business-logic-only comments, and ESM package publishing (relative imports with .js, JSON import attributes, a Node import check in CI).
 ---
 
 # JavaScript Conventions (Twake / Cozy)
@@ -39,7 +39,7 @@ function processOrder(order) {
 
 ### Exports
 
-**Named exports only. Never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
+**Helpers, hooks, constants and types: named exports only, never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
 
 ```js
 // ✅ Good — one canonical name everywhere
@@ -55,6 +55,8 @@ import whateverName from './user';
 ```
 
 Re-exports follow the same rule: `export { fetchUser } from './user'`, never `export { default } from './user'`.
+
+React components are the exception: their export style (named or `export default`) is each repo's choice, written in its `AGENTS.md`. Follow the repo; when it says nothing, follow the files around the one you edit.
 
 ## Publishing an ESM package
 
@@ -257,4 +259,4 @@ If the comment describes what the code does, or why the current commit changed i
 - `.then().catch()` chains — use `async/await` + `try/catch`.
 - `moment.js` — use `Intl` or `date-fns` instead.
 - `window.location` for Cozy app navigation — use `AppLinker`.
-- `export default` — use named exports so symbols stay greppable and IDE-refactorable.
+- `export default` of a helper, hook, constant or type — use named exports so symbols stay greppable and IDE-refactorable (components follow the repo's own rule).
