@@ -186,7 +186,7 @@ not guessable from the subject and the diff.
 
 Then `gh pr create`, title under 70 chars. **Keep the body short: three short
 sentences at the outside, and fewer whenever fewer will do.** Plain prose, no headings at all and
-never a "Summary" heading (this overrides the Summary-only wording in `twake-git-conventions`), no
+never a "Summary" heading (this overrides the PR body structure of `twake-git-conventions`), no
 invented motivation, no em dashes, no tables.
 
 If a paragraph describes the override you wrote, the props you mapped, the values you picked, or how
@@ -1087,7 +1087,7 @@ Create the log if the project (in a multi-log repository, the part) has none, wi
 
 - Title: `## YYYY-MM-DD, [Category] short title`. The date is the day of the decision.
 - Decision: one sentence, present tense, the rule as it now stands.
-- Decided by: who settled it, and a link to the source (PR, issue, review comment, message). When the source has no public link (a call, a private chat), name the person, the channel and the date. When you settled it alone, write `agent (session <id or PR link>), to be confirmed by <who>`, naming the person who must confirm it (the maintainer, or the designer for UX and UI).
+- Decided by: who settled it, and a link to the source that states the choice (PR, review comment, message). Link an issue only when the issue itself states the choice, never one that only names the task: a choice made while coding cites its PR, even when the PR delivers one step of an issue. When the source has no public link (a call, a private chat), name the person, the channel and the date. When you settled it alone, write `agent (session <id or PR link>), to be confirmed by <who>`, naming the person who must confirm it (the maintainer, or the designer for UX and UI).
 - Why: one line.
 - Scope: desktop, mobile or both, and the screens or modules it covers. In a multi-log repository, also the other parts it touches.
 
@@ -1453,7 +1453,11 @@ Every PR goes through the same mechanical steps:
 
 #### Body
 
-Only one section: `## Summary`, followed by concise bullets. Write like a human. Focus on *why* only when the reason is genuinely known.
+Three short parts, in this order, all succinct. Write like a human, never a per-commit walkthrough.
+
+1. `## Context`: one or two sentences on why the PR exists (what the user wants, what happens today instead).
+2. `## Approach`: how the PR answers that problem, just as briefly.
+3. `## Technical points`: only what is not obvious from the diff, plus what is limiting or still open. Drop the section when there is nothing to say.
 
 **Do not include:**
 - Test plan sections.
@@ -1467,7 +1471,7 @@ Only one section: `## Summary`, followed by concise bullets. Write like a human.
 
 The PR body describes **only what the current diff changes**. Nothing else.
 
-- Never pull context from memory, `CLAUDE.md`, `AGENTS.md`, or prior conversations, not even for motivation.
+- Take the context from the issue the PR answers, the diff, or what the user said. Never from memory or prior conversations, and never invent it.
 - Never quote or paraphrase text from other conversations, in any language.
 - If the *why* is not evident from the code or commit, state the *what* plainly.
 - When in doubt, keep the bullet literal to the diff.
@@ -1500,11 +1504,17 @@ The PR body describes **only what the current diff changes**. Nothing else.
 #### PR body (good example)
 
 ```
-## Summary
+## Context
 
-- Add `fetchMagicLink` helper that posts to `/auth/magic-link`.
-- Wire the `/login` route to render `MagicLinkForm` when the feature flag is on.
-- Add `magicLink` feature flag defaulting off.
+Users who forgot their password can only reset it by mail, then sign in again.
+
+## Approach
+
+Sign in with a one-time link sent by mail, behind the `magicLink` flag (off by default).
+
+## Technical points
+
+- The link expires after 15 minutes; the expiry is not configurable yet.
 ```
 
 #### PR body (bad example)
@@ -1522,7 +1532,7 @@ The PR body describes **only what the current diff changes**. Nothing else.
 - [ ] Logout works
 ```
 
-Problems with the bad example: invented stakeholder motivation, context from outside the diff, multiple concerns in one PR, a test plan section, a checklist.
+Problems with the bad example: invented stakeholder motivation, a bullet list instead of Context / Approach, multiple concerns in one PR, a test plan section, a checklist.
 
 ---
 
@@ -1551,23 +1561,23 @@ Null-or-undefined check: `value === null || value === undefined`. Never rely on 
 
 #### Function declaration style
 
-- Top-level standalone functions: `function` keyword (hoists, readable top-down).
-- Callbacks, closures, inline arguments: `const` + arrow function.
+- Every function is a `const` + arrow function: top-level helpers, exported functions, callbacks and closures alike. Never the `function` keyword.
+- In a `.tsx` file, write a single type parameter as `<T,>` so the parser does not read it as JSX.
 
 ```js
-function processOrder(order) {
+const processOrder = (order) => {
   const valid = order.items.filter((item) => item.isAvailable);
   return valid.map((item) => item.price * item.quantity);
-}
+};
 ```
 
 #### Exports
 
-**Named exports only. Never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
+**Helpers, hooks, constants and types: named exports only, never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
 
 ```js
 // ✅ Good — one canonical name everywhere
-export function fetchUser(id) { ... }
+export const fetchUser = (id) => { ... };
 export const MAX_RETRIES = 3;
 
 import { fetchUser } from './user';
@@ -1579,6 +1589,8 @@ import whateverName from './user';
 ```
 
 Re-exports follow the same rule: `export { fetchUser } from './user'`, never `export { default } from './user'`.
+
+React components are the exception: their export style (named or `export default`) is each repo's choice, written in its `AGENTS.md`. Follow the repo; when it says nothing, follow the files around the one you edit.
 
 ### Publishing an ESM package
 
@@ -1624,10 +1636,10 @@ Check it:
 **`null` — value does not exist:**
 
 ```js
-function findUser(id) {
+const findUser = (id) => {
   const user = db.get(id);
   return user ?? null;
-}
+};
 ```
 
 **Any meaningful type — outcome is directly expressible:**
@@ -1635,30 +1647,30 @@ function findUser(id) {
 Return whatever type naturally describes the result: a `string`, `boolean`, `number`, a user-defined class, a union, an array. Reach for a discriminated result only when the caller genuinely needs to distinguish success from failure.
 
 ```js
-function hasAttribute(name) {
+const hasAttribute = (name) => {
   return attributes.includes(name); // boolean is the meaningful value
-}
+};
 
-function getLabel(key) {
+const getLabel = (key) => {
   return LABELS[key] ?? null; // string | null — no wrapper needed
-}
+};
 
-function parseConfig(raw) {
+const parseConfig = (raw) => {
   return new Config(raw); // user-defined class is the meaningful value
-}
+};
 ```
 
 **Discriminated result — caller needs data and/or a reason:**
 
 ```js
-async function getDBRowsWith(col) {
+const getDBRowsWith = async (col) => {
   try {
     const r = await db.query({ col });
     return { ok: true, value: r };
   } catch (e) {
     return { ok: false, error: e.message };
   }
-}
+};
 
 // caller
 const result = await getDBRowsWith('email');
@@ -1674,10 +1686,10 @@ Libraries like [`neverthrow`](https://github.com/supermacro/neverthrow) or an `E
 **`throw` — unacceptable or unprocessable situation:**
 
 ```js
-function divide(a, b) {
+const divide = (a, b) => {
   if (b === 0) throw new Error('Division by zero — caller invariant violated');
   return a / b;
-}
+};
 ```
 
 Preserve cause when rethrowing:
@@ -1781,7 +1793,7 @@ If the comment describes what the code does, or why the current commit changed i
 - `.then().catch()` chains — use `async/await` + `try/catch`.
 - `moment.js` — use `Intl` or `date-fns` instead.
 - `window.location` for Cozy app navigation — use `AppLinker`.
-- `export default` — use named exports so symbols stay greppable and IDE-refactorable.
+- `export default` of a helper, hook, constant or type — use named exports so symbols stay greppable and IDE-refactorable (components follow the repo's own rule).
 
 ---
 
@@ -2759,7 +2771,7 @@ Apply these rules whenever you are writing or modifying React code in a Twake or
 - **Use functional components only** for any new code. Do not write class components.
 - **One component per file** when the component is non-trivial.
 
-Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including **named exports only, never `export default`**.
+Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including named exports for helpers and hooks. The export style of components (named or `export default`) follows the repo's own rule.
 
 ### Performance
 
@@ -2792,7 +2804,7 @@ This order reflects the soft migration toward MUI v9: reach for `twake-mui` firs
 
 #### When neither library has what you need
 
-**Do not** reach for raw MUI, do not invent a workaround, do not copy-paste a stripped-down version, and do not fall back to inline styles.
+**Do not** reach for raw MUI, do not invent a workaround, do not copy-paste a stripped-down version, and do not fall back to inline styles beyond the one-property exception below.
 
 **Stop and ask the user** what to do. Typical options they may choose:
 - Add the missing component/variant to `twake-mui` (preferred) or `cozy-ui` first, then use it
@@ -2803,10 +2815,10 @@ Phrase the question concretely: name the component you need, the variant or prop
 
 ### Styling
 
-**No inline styles.** Do not use the `style={{...}}` prop in JSX and do not inline CSS strings. Styling must go through the design system:
+**No inline styles, with one exception.** Styling goes through the design system: component props, utility classes, theme values. Do not inline CSS strings. A `style` prop with a single property is allowed as a last resort, when none of those gives it (`style={{ height: '2.25rem' }}`); two properties or more go to `styled` (`makeStyles` on cozy-ui):
 
 ```jsx
-// ❌ Forbidden
+// ❌ Forbidden — several properties, all available from the design system
 <div style={{ padding: 16, color: 'red' }}>...</div>
 
 // ✅ Good — use a cozy-ui / twake-mui component with its documented props
@@ -2815,7 +2827,7 @@ Phrase the question concretely: name the component you need, the variant or prop
 </Stack>
 ```
 
-Same rule as the UI library section: if `cozy-ui` / `twake-mui` does not expose the style variant you need, **ask the user** — do not fall back to inline styles or raw MUI `sx`.
+Same rule as the UI library section: if `cozy-ui` / `twake-mui` does not expose the style variant you need, **ask the user** — do not fall back to multi-property inline styles or raw MUI `sx`.
 
 ### Testing
 
@@ -2903,10 +2915,10 @@ All custom code must be explicitly typed. If a third-party library ships without
 // ✅ return type declared, exported type available to consumers
 export type UserResult = { ok: true; value: User } | { ok: false; error: string };
 
-export async function fetchUser(id: string): Promise<UserResult> { ... }
+export const fetchUser = async (id: string): Promise<UserResult> => { ... };
 
 // ❌ inference only — contract is invisible to callers and breaks silently on refactor
-export async function fetchUser(id: string) { ... }
+export const fetchUser = async (id: string) => { ... };
 ```
 
 Third-party packages without `@types` are the only accepted exception. Annotate the call site with `// no types available for <package>` and move on.
@@ -2915,7 +2927,7 @@ Third-party packages without `@types` are the only accepted exception. Annotate 
 
 ### Exports
 
-Named exports only — inherited from `twake-javascript-conventions`, and it covers **types** too. Export every type, interface, and value by name; never `export default` anything. A named type keeps "find references" and auto-import working across consumers (see the explicit-types rule above — invisible contracts break silently).
+Named exports — inherited from `twake-javascript-conventions`, and it covers **types** too. Export every type, interface, and non-component value by name; never `export default` them. React components follow the repo's own export rule. A named type keeps "find references" and auto-import working across consumers (see the explicit-types rule above — invisible contracts break silently).
 
 ```ts
 // ✅
@@ -2959,11 +2971,11 @@ When crossing a system boundary, provide a validation helper:
 ```ts
 const DIRECTIONS = ['north', 'south', 'east', 'west'] as const;
 
-function toDirection(raw: string): Direction | null {
+const toDirection = (raw: string): Direction | null => {
   return (DIRECTIONS as readonly string[]).includes(raw)
     ? (raw as Direction) // SAFETY: membership confirmed above
     : null;
-}
+};
 ```
 
 #### `unknown` for external data and caught errors
@@ -2971,14 +2983,14 @@ function toDirection(raw: string): Direction | null {
 HTTP responses, `JSON.parse`, event payloads, database rows — use `unknown` and type guards. Caught errors are `unknown`, not `Error`. Narrow with `instanceof` before use.
 
 ```ts
-function isUser(value: unknown): value is User {
+const isUser = (value: unknown): value is User => {
   return (
     typeof value === 'object' &&
     value !== null &&
     'id' in value &&
     'email' in value
   );
-}
+};
 
 } catch (err: unknown) {
   const message = err instanceof Error ? err.message : String(err);
@@ -3010,12 +3022,12 @@ Unconstrained `T` is a smell. If you know the shape, express it.
 
 ```ts
 // ❌ accepts anything, communicates nothing
-function first<T>(arr: T[]): T | undefined { ... }
+const first = <T,>(arr: T[]): T | undefined => { ... };
 
 // ✅ bounded when context demands it
-function findById<T extends { id: string }>(items: T[], id: string): T | undefined {
+const findById = <T extends { id: string }>(items: T[], id: string): T | undefined => {
   return items.find((item) => item.id === id);
-}
+};
 ```
 
 #### Don't reach for generics when a concrete type fits
@@ -3034,10 +3046,10 @@ A function returning `void` signals no information about success or failure. Tha
 
 ```ts
 // ❌ caller can't know if this worked
-function saveUser(user: User): void { ... }
+const saveUser = (user: User): void => { ... };
 
 // ✅ success/failure is explicit
-function saveUser(user: User): Promise<UserResult> { ... }
+const saveUser = (user: User): Promise<UserResult> => { ... };
 ```
 
 ---
@@ -3105,7 +3117,7 @@ Prefer built-in utility types over manual type construction. Extract named inter
 
 Everything from `twake-javascript-conventions`, plus:
 
-- **`export default` (values and types)** — named exports only; keeps every symbol greppable and IDE-refactorable.
+- **`export default` of a type or a non-component value** — named exports only; keeps every symbol greppable and IDE-refactorable.
 - **`any`** — use a proper type, `unknown` with a guard, or a constrained generic.
 - **`as unknown as T`** — fix the type model instead.
 - **`@ts-ignore`** — use `@ts-expect-error` with explanation and ticket.

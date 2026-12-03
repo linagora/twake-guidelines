@@ -1,6 +1,6 @@
 ---
 name: twake-javascript-conventions
-description: Use when writing or reviewing JavaScript/TypeScript in Twake/Cozy projects. Enforces async/await over Promise chains, null over undefined, error handling contract (null / typed result / throw), function declaration style, strict equality, named exports only (never export default), date handling via Intl/date-fns (never moment.js), AppLinker for redirections (never window.location), business-logic-only comments, and ESM package publishing (relative imports with .js, JSON import attributes, a Node import check in CI).
+description: Use when writing or reviewing JavaScript/TypeScript in Twake/Cozy projects. Enforces async/await over Promise chains, null over undefined, error handling contract (null / typed result / throw), function declaration style, strict equality, named exports for everything but components (whose export style each repo sets), date handling via Intl/date-fns (never moment.js), AppLinker for redirections (never window.location), business-logic-only comments, and ESM package publishing (relative imports with .js, JSON import attributes, a Node import check in CI).
 ---
 
 # JavaScript Conventions (Twake / Cozy)
@@ -27,23 +27,23 @@ Null-or-undefined check: `value === null || value === undefined`. Never rely on 
 
 ### Function declaration style
 
-- Top-level standalone functions: `function` keyword (hoists, readable top-down).
-- Callbacks, closures, inline arguments: `const` + arrow function.
+- Every function is a `const` + arrow function: top-level helpers, exported functions, callbacks and closures alike. Never the `function` keyword.
+- In a `.tsx` file, write a single type parameter as `<T,>` so the parser does not read it as JSX.
 
 ```js
-function processOrder(order) {
+const processOrder = (order) => {
   const valid = order.items.filter((item) => item.isAvailable);
   return valid.map((item) => item.price * item.quantity);
-}
+};
 ```
 
 ### Exports
 
-**Named exports only. Never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
+**Helpers, hooks, constants and types: named exports only, never `export default`.** A named export forces every import site to use the same identifier, so the symbol stays greppable and IDE "find references" / auto-import stay reliable. A default export can be renamed arbitrarily at each import, scattering aliases and making the method impossible to trace across the codebase.
 
 ```js
 // ✅ Good — one canonical name everywhere
-export function fetchUser(id) { ... }
+export const fetchUser = (id) => { ... };
 export const MAX_RETRIES = 3;
 
 import { fetchUser } from './user';
@@ -55,6 +55,8 @@ import whateverName from './user';
 ```
 
 Re-exports follow the same rule: `export { fetchUser } from './user'`, never `export { default } from './user'`.
+
+React components are the exception: their export style (named or `export default`) is each repo's choice, written in its `AGENTS.md`. Follow the repo; when it says nothing, follow the files around the one you edit.
 
 ## Publishing an ESM package
 
@@ -100,10 +102,10 @@ Check it:
 **`null` — value does not exist:**
 
 ```js
-function findUser(id) {
+const findUser = (id) => {
   const user = db.get(id);
   return user ?? null;
-}
+};
 ```
 
 **Any meaningful type — outcome is directly expressible:**
@@ -111,30 +113,30 @@ function findUser(id) {
 Return whatever type naturally describes the result: a `string`, `boolean`, `number`, a user-defined class, a union, an array. Reach for a discriminated result only when the caller genuinely needs to distinguish success from failure.
 
 ```js
-function hasAttribute(name) {
+const hasAttribute = (name) => {
   return attributes.includes(name); // boolean is the meaningful value
-}
+};
 
-function getLabel(key) {
+const getLabel = (key) => {
   return LABELS[key] ?? null; // string | null — no wrapper needed
-}
+};
 
-function parseConfig(raw) {
+const parseConfig = (raw) => {
   return new Config(raw); // user-defined class is the meaningful value
-}
+};
 ```
 
 **Discriminated result — caller needs data and/or a reason:**
 
 ```js
-async function getDBRowsWith(col) {
+const getDBRowsWith = async (col) => {
   try {
     const r = await db.query({ col });
     return { ok: true, value: r };
   } catch (e) {
     return { ok: false, error: e.message };
   }
-}
+};
 
 // caller
 const result = await getDBRowsWith('email');
@@ -150,10 +152,10 @@ Libraries like [`neverthrow`](https://github.com/supermacro/neverthrow) or an `E
 **`throw` — unacceptable or unprocessable situation:**
 
 ```js
-function divide(a, b) {
+const divide = (a, b) => {
   if (b === 0) throw new Error('Division by zero — caller invariant violated');
   return a / b;
-}
+};
 ```
 
 Preserve cause when rethrowing:
@@ -257,4 +259,4 @@ If the comment describes what the code does, or why the current commit changed i
 - `.then().catch()` chains — use `async/await` + `try/catch`.
 - `moment.js` — use `Intl` or `date-fns` instead.
 - `window.location` for Cozy app navigation — use `AppLinker`.
-- `export default` — use named exports so symbols stay greppable and IDE-refactorable.
+- `export default` of a helper, hook, constant or type — use named exports so symbols stay greppable and IDE-refactorable (components follow the repo's own rule).
