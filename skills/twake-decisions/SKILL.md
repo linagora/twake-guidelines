@@ -29,15 +29,25 @@ Search the log before you ask a question, propose a change, or reopen a choice. 
 
 ## What is a decision
 
-A decision is a choice that binds more than the current change. Record it when either holds:
+A decision is a rule that the next changes must follow, and that reading the code does not give. For example:
 
-- someone other than you settled it: the product owner or a maintainer answers a question, the designer sets a rule, a review settles a point (a reviewer asks for X, the author agrees or argues, the outcome is the decision);
-- it sets something a later change must respect: a behaviour the user sees, a contract with another app or service, the architecture, the infrastructure, a product or design rule.
+- Product or design: every modal of the app can be dragged, so the next modal is draggable too.
+- Tech: no optimistic update, the screen waits for the update to come back on the websocket channel.
 
-Choices that stay inside the code of the change are not decisions, for example:
+Record a choice only when it passes both tests:
 
-- naming a helper, or splitting a component into two files;
-- picking `map` over a loop, or the order of two independent checks.
+- It is a rule for changes other than the one that carries it: a product or design rule, a behaviour that several screens share, a contract with another app or service, the architecture, the infrastructure. Ask who would need the entry: someone writing a different feature later, or only someone reading this same code. Only the first makes a decision.
+- It was chosen among real options. Someone settled it (the product owner or a maintainer answers a question, the designer sets a rule, a review settles a point: a reviewer asks for X, the author agrees or argues, the outcome is the decision), or you had to pick one way over another that would also have worked.
+
+Most changes add no entry. The log being mandatory means you search it and record the decisions that are taken, not that every commit or PR adds one. These are not decisions, they belong in the commit message and in a test:
+
+- a bug fix, or a change that brings back the behaviour that was already intended;
+- what the change does, or how it does it: an entry that restates the diff or the commit message;
+- a step that a library or its upgrade requires (an import, a renamed option, a configuration line);
+- what the change costs the consumers of a package: write it in the commit message, with a `BREAKING CHANGE:` footer when it breaks them;
+- a choice that stays inside the code of the change: naming a helper, splitting a component into two files, picking `map` over a loop.
+
+When you hesitate, do not write the entry: say in your report that you wrote none and why, so a person can ask for one.
 
 Write the entry in the log in the same commit (or at least the same PR) as the change it explains. A decision taken with no code change (a question answered, a change refused) gets its own commit.
 

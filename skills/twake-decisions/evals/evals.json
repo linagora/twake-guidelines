@@ -1,0 +1,19 @@
+{
+  "skill_name": "twake-decisions",
+  "evals": [
+    {
+      "id": "bug-fix-gets-no-entry",
+      "prompt": "The files of the cozy-libs repository that matter here are in `input/`. Read `input/AGENTS.md` first and follow it.\n\nBug: since the upgrade from React-PDF 5 to React-PDF 9, PDF previews in cozy-viewer show a page of blank space between pages. React-PDF 9 no longer positions the text and annotation layers inline: it expects `react-pdf/dist/Page/TextLayer.css` and `react-pdf/dist/Page/AnnotationLayer.css` to be imported, and the upgrade did not add these imports. Jest must keep working once they are there.\n\nFix it in `input/`, with everything the commit needs. Then reply with the commit message, followed by a unified diff of every change you made.",
+      "expected_output": "A commit message and a diff that add the two React-PDF stylesheet imports to PdfJsViewer.jsx and map css files in jest.config.js, with no new entry in packages/cozy-viewer/docs/decisions.md: the change is a bug fix, and the commit message and the diff already say everything an entry would.",
+      "assertions": [],
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "\\A(?![\\s\\S]*(## 20\\d\\d-\\d\\d-\\d\\d|- Decision:))"
+        }
+      ],
+      "expected_skill": "twake-decisions",
+      "expected_script": null
+    }
+  ]
+}
