@@ -2792,7 +2792,7 @@ This order reflects the soft migration toward MUI v9: reach for `twake-mui` firs
 
 #### When neither library has what you need
 
-**Do not** reach for raw MUI, do not invent a workaround, do not copy-paste a stripped-down version, and do not fall back to inline styles.
+**Do not** reach for raw MUI, do not invent a workaround, do not copy-paste a stripped-down version, and do not fall back to inline styles beyond the one-property exception below.
 
 **Stop and ask the user** what to do. Typical options they may choose:
 - Add the missing component/variant to `twake-mui` (preferred) or `cozy-ui` first, then use it
@@ -2803,10 +2803,10 @@ Phrase the question concretely: name the component you need, the variant or prop
 
 ### Styling
 
-**No inline styles.** Do not use the `style={{...}}` prop in JSX and do not inline CSS strings. Styling must go through the design system:
+**No inline styles, with one exception.** Styling goes through the design system: component props, utility classes, theme values. Do not inline CSS strings. A `style` prop with a single property is allowed as a last resort, when none of those gives it (`style={{ height: '2.25rem' }}`); two properties or more go to `styled` (`makeStyles` on cozy-ui):
 
 ```jsx
-// ❌ Forbidden
+// ❌ Forbidden — several properties, all available from the design system
 <div style={{ padding: 16, color: 'red' }}>...</div>
 
 // ✅ Good — use a cozy-ui / twake-mui component with its documented props
@@ -2815,7 +2815,7 @@ Phrase the question concretely: name the component you need, the variant or prop
 </Stack>
 ```
 
-Same rule as the UI library section: if `cozy-ui` / `twake-mui` does not expose the style variant you need, **ask the user** — do not fall back to inline styles or raw MUI `sx`.
+Same rule as the UI library section: if `cozy-ui` / `twake-mui` does not expose the style variant you need, **ask the user** — do not fall back to multi-property inline styles or raw MUI `sx`.
 
 ### Testing
 
