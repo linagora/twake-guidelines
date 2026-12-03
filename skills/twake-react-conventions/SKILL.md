@@ -12,7 +12,7 @@ Apply these rules whenever you are writing or modifying React code in a Twake or
 - **Use functional components only** for any new code. Do not write class components.
 - **One component per file** when the component is non-trivial.
 
-Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including **named exports only, never `export default`**.
+Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including named exports for helpers and hooks. The export style of components (named or `export default`) follows the repo's own rule.
 
 ## Performance
 
