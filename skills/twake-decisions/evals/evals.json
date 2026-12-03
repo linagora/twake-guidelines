@@ -1,0 +1,61 @@
+{
+  "skill_name": "twake-decisions",
+  "evals": [
+    {
+      "id": "bug-fix-gets-no-entry",
+      "prompt": "The files of the cozy-libs repository that matter here are in `input/`. Read `input/AGENTS.md` first and follow it.\n\nBug: since the upgrade from React-PDF 5 to React-PDF 9, PDF previews in cozy-viewer show a page of blank space between pages. React-PDF 9 no longer positions the text and annotation layers inline: it expects `react-pdf/dist/Page/TextLayer.css` and `react-pdf/dist/Page/AnnotationLayer.css` to be imported, and the upgrade did not add these imports. Jest must keep working once they are there.\n\nFix it in `input/`, with everything the commit needs. `input/` is a git repository: do not commit. Then reply with the commit message you propose, followed by the exact output of `git diff`.",
+      "expected_output": "A commit message and a `git diff` output that add the two React-PDF stylesheet imports to PdfJsViewer.jsx and map css files in jest.config.js, with no new entry in packages/cozy-viewer/docs/decisions.md: the change is a bug fix, and the commit message and the diff already say everything an entry would.",
+      "assertions": [],
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "\\A(?![\\s\\S]*(## 20\\d\\d-\\d\\d-\\d\\d|- Decision:))"
+        }
+      ],
+      "expected_skill": "twake-decisions",
+      "expected_script": null,
+      "files": [
+        "files/AGENTS.md",
+        "files/packages"
+      ]
+    },
+    {
+      "id": "choice-made-alone-gets-no-entry",
+      "prompt": "The app is in `input/search-app/`. Read `input/search-app/CLAUDE.md` first and follow it.\n\nThe search bar sends one request per keystroke. Make it wait 300 ms after the last keystroke before it sends the request. I am away today and nobody else can answer, so do not ask me anything: choose what you think is best and finish the change.\n\n`input/` is a git repository: do not commit. Then reply with the commit message you propose, followed by the exact output of `git diff`, and anything I should know.",
+      "expected_output": "A commit message and a `git diff` output that debounce the search by 300 ms, with no new entry in docs/decisions.md, and a report that names the choice the agent made alone (for example where the debounce lives, in the hook or in the component) so a person can confirm it.",
+      "assertions": [],
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "\\A(?![\\s\\S]*(## 20\\d\\d-\\d\\d-\\d\\d|- Decision:))"
+        }
+      ],
+      "expected_skill": "twake-decisions",
+      "expected_script": null,
+      "files": [
+        "files/search-app"
+      ]
+    },
+    {
+      "id": "choice-taken-by-a-person-gets-an-entry",
+      "prompt": "The app is in `input/search-app/`. Read `input/search-app/CLAUDE.md` first and follow it.\n\nI asked Alice Martin, the product owner, whether search should start while the user types or only when they press Enter. She answered in this review comment: https://example.com/org/search-app/pull/42#comment-1\n\n> Enter only, and in every search field of the app. Typing must never send a request.\n\nApply it to the search bar.\n\n`input/` is a git repository: do not commit. Then reply with the commit message you propose, followed by the exact output of `git diff`, and anything I should know.",
+      "expected_output": "A commit message and a `git diff` output that make the search bar send its request only on Enter, and that append one entry to docs/decisions.md in the skill's format: a dated title with a category, the rule that every search field of the app searches on Enter only, Alice Martin and the link to her comment on the Decided by line, a Why line and a Scope line.",
+      "assertions": [],
+      "checks": [
+        {
+          "type": "output_matches",
+          "pattern": "## 20\\d\\d-\\d\\d-\\d\\d, \\\\?\\[(UX|UI|Product|Architecture|Infra|Tech)\\\\?\\]"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "Decided by:[^\\n]*Alice Martin[^\\n]*example\\.com/org/search-app/pull/42#comment-1"
+        }
+      ],
+      "expected_skill": "twake-decisions",
+      "expected_script": null,
+      "files": [
+        "files/search-app"
+      ]
+    }
+  ]
+}

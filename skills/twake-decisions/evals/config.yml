@@ -1,0 +1,8 @@
+schema_version: 1
+
+harbor:
+  # The cases ask for the output of `git diff`, so the staged files start as a commit.
+  pre_agent_setup:
+    - git -C /workspace/input init -q
+    - git -C /workspace/input add -A
+    - git -C /workspace/input -c user.name=eval -c user.email=eval@example.com commit -q -m "Initial state"
