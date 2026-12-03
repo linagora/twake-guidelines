@@ -186,7 +186,7 @@ not guessable from the subject and the diff.
 
 Then `gh pr create`, title under 70 chars. **Keep the body short: three short
 sentences at the outside, and fewer whenever fewer will do.** Plain prose, no headings at all and
-never a "Summary" heading (this overrides the Summary-only wording in `twake-git-conventions`), no
+never a "Summary" heading (this overrides the PR body structure of `twake-git-conventions`), no
 invented motivation, no em dashes, no tables.
 
 If a paragraph describes the override you wrote, the props you mapped, the values you picked, or how
@@ -1453,7 +1453,11 @@ Every PR goes through the same mechanical steps:
 
 #### Body
 
-Only one section: `## Summary`, followed by concise bullets. Write like a human. Focus on *why* only when the reason is genuinely known.
+Three short parts, in this order, all succinct. Write like a human, never a per-commit walkthrough.
+
+1. `## Context`: one or two sentences on why the PR exists (what the user wants, what happens today instead).
+2. `## Approach`: how the PR answers that problem, just as briefly.
+3. `## Technical points`: only what is not obvious from the diff, plus what is limiting or still open. Drop the section when there is nothing to say.
 
 **Do not include:**
 - Test plan sections.
@@ -1467,7 +1471,7 @@ Only one section: `## Summary`, followed by concise bullets. Write like a human.
 
 The PR body describes **only what the current diff changes**. Nothing else.
 
-- Never pull context from memory, `CLAUDE.md`, `AGENTS.md`, or prior conversations, not even for motivation.
+- Take the context from the issue the PR answers, the diff, or what the user said. Never from memory or prior conversations, and never invent it.
 - Never quote or paraphrase text from other conversations, in any language.
 - If the *why* is not evident from the code or commit, state the *what* plainly.
 - When in doubt, keep the bullet literal to the diff.
@@ -1500,11 +1504,17 @@ The PR body describes **only what the current diff changes**. Nothing else.
 #### PR body (good example)
 
 ```
-## Summary
+## Context
 
-- Add `fetchMagicLink` helper that posts to `/auth/magic-link`.
-- Wire the `/login` route to render `MagicLinkForm` when the feature flag is on.
-- Add `magicLink` feature flag defaulting off.
+Users who forgot their password can only reset it by mail, then sign in again.
+
+## Approach
+
+Sign in with a one-time link sent by mail, behind the `magicLink` flag (off by default).
+
+## Technical points
+
+- The link expires after 15 minutes; the expiry is not configurable yet.
 ```
 
 #### PR body (bad example)
@@ -1522,7 +1532,7 @@ The PR body describes **only what the current diff changes**. Nothing else.
 - [ ] Logout works
 ```
 
-Problems with the bad example: invented stakeholder motivation, context from outside the diff, multiple concerns in one PR, a test plan section, a checklist.
+Problems with the bad example: invented stakeholder motivation, a bullet list instead of Context / Approach, multiple concerns in one PR, a test plan section, a checklist.
 
 ---
 

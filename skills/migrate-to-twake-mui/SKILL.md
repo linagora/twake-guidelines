@@ -180,7 +180,7 @@ not guessable from the subject and the diff.
 
 Then `gh pr create`, title under 70 chars. **Keep the body short: three short
 sentences at the outside, and fewer whenever fewer will do.** Plain prose, no headings at all and
-never a "Summary" heading (this overrides the Summary-only wording in `twake-git-conventions`), no
+never a "Summary" heading (this overrides the PR body structure of `twake-git-conventions`), no
 invented motivation, no em dashes, no tables.
 
 If a paragraph describes the override you wrote, the props you mapped, the values you picked, or how
