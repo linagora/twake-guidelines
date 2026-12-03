@@ -1,0 +1,57 @@
+name: Skill live evals
+
+on:
+  pull_request:
+    paths:
+      - 'skills/*/SKILL.md'
+      - 'skills/*/evals/**'
+      - '.github/workflows/skill-evals.yml'
+
+# A new push to the PR stops the run of the previous one.
+concurrency:
+  group: skill-evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate:
+    name: Run the evals of changed skills on Claude Code
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SKILL_EVAL_LLM_PROVIDER: anthropic
+      SKILL_EVAL_JUDGE_MODEL: claude-sonnet-5-5
+      # SkillEvaluator 1.2.1 sends a refusal fallback that the API rejects for this judge model.
+      SKILL_EVAL_LLM_REFUSAL_FALLBACK_MODEL: none
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install SkillEvaluator
+        run: uv tool install --python 3.13 "skillevaluator[tier3]==1.2.1"
+
+      # Each attempt is a paid agent session: only the skills this PR changes are run.
+      - name: Run evals
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::The ANTHROPIC_API_KEY secret is not set."
+            exit 1
+          fi
+          for name in $(git diff --name-only "$BASE_SHA"...HEAD -- skills/ | cut -d/ -f2 | sort -u); do
+            [ -f "skills/$name/evals/evals.json" ] || continue
+            out="$RUNNER_TEMP/skill-evals/$name"
+            skillevaluator tier3 evaluate "skills/$name" --agents claude-code --env-mode docker \
+              --skip-baseline --n-attempts 3 --max-agent-tokens 1200000 --max-judge-calls 30 \
+              --results-dir "$out" --progress plain || failed=1
+            report=$(find "$out" -name tier3-benchmark.md | head -n 1)
+            if [ -n "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+            head -n 1 "${report:-/dev/null}" | grep -q "result: PASS" || failed=1
+          done
+          exit "${failed:-0}"
