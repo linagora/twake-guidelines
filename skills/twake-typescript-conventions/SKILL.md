@@ -25,10 +25,10 @@ All custom code must be explicitly typed. If a third-party library ships without
 // ✅ return type declared, exported type available to consumers
 export type UserResult = { ok: true; value: User } | { ok: false; error: string };
 
-export async function fetchUser(id: string): Promise<UserResult> { ... }
+export const fetchUser = async (id: string): Promise<UserResult> => { ... };
 
 // ❌ inference only — contract is invisible to callers and breaks silently on refactor
-export async function fetchUser(id: string) { ... }
+export const fetchUser = async (id: string) => { ... };
 ```
 
 Third-party packages without `@types` are the only accepted exception. Annotate the call site with `// no types available for <package>` and move on.
@@ -81,11 +81,11 @@ When crossing a system boundary, provide a validation helper:
 ```ts
 const DIRECTIONS = ['north', 'south', 'east', 'west'] as const;
 
-function toDirection(raw: string): Direction | null {
+const toDirection = (raw: string): Direction | null => {
   return (DIRECTIONS as readonly string[]).includes(raw)
     ? (raw as Direction) // SAFETY: membership confirmed above
     : null;
-}
+};
 ```
 
 ### `unknown` for external data and caught errors
@@ -93,14 +93,14 @@ function toDirection(raw: string): Direction | null {
 HTTP responses, `JSON.parse`, event payloads, database rows — use `unknown` and type guards. Caught errors are `unknown`, not `Error`. Narrow with `instanceof` before use.
 
 ```ts
-function isUser(value: unknown): value is User {
+const isUser = (value: unknown): value is User => {
   return (
     typeof value === 'object' &&
     value !== null &&
     'id' in value &&
     'email' in value
   );
-}
+};
 
 } catch (err: unknown) {
   const message = err instanceof Error ? err.message : String(err);
@@ -132,12 +132,12 @@ Unconstrained `T` is a smell. If you know the shape, express it.
 
 ```ts
 // ❌ accepts anything, communicates nothing
-function first<T>(arr: T[]): T | undefined { ... }
+const first = <T,>(arr: T[]): T | undefined => { ... };
 
 // ✅ bounded when context demands it
-function findById<T extends { id: string }>(items: T[], id: string): T | undefined {
+const findById = <T extends { id: string }>(items: T[], id: string): T | undefined => {
   return items.find((item) => item.id === id);
-}
+};
 ```
 
 ### Don't reach for generics when a concrete type fits
@@ -156,10 +156,10 @@ A function returning `void` signals no information about success or failure. Tha
 
 ```ts
 // ❌ caller can't know if this worked
-function saveUser(user: User): void { ... }
+const saveUser = (user: User): void => { ... };
 
 // ✅ success/failure is explicit
-function saveUser(user: User): Promise<UserResult> { ... }
+const saveUser = (user: User): Promise<UserResult> => { ... };
 ```
 
 ---
