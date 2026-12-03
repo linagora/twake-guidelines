@@ -27,14 +27,14 @@ Null-or-undefined check: `value === null || value === undefined`. Never rely on 
 
 ### Function declaration style
 
-- Top-level standalone functions: `function` keyword (hoists, readable top-down).
-- Callbacks, closures, inline arguments: `const` + arrow function.
+- Every function is a `const` + arrow function: top-level helpers, exported functions, callbacks and closures alike. Never the `function` keyword.
+- In a `.tsx` file, write a single type parameter as `<T,>` so the parser does not read it as JSX.
 
 ```js
-function processOrder(order) {
+const processOrder = (order) => {
   const valid = order.items.filter((item) => item.isAvailable);
   return valid.map((item) => item.price * item.quantity);
-}
+};
 ```
 
 ### Exports
@@ -43,7 +43,7 @@ function processOrder(order) {
 
 ```js
 // ✅ Good — one canonical name everywhere
-export function fetchUser(id) { ... }
+export const fetchUser = (id) => { ... };
 export const MAX_RETRIES = 3;
 
 import { fetchUser } from './user';
@@ -100,10 +100,10 @@ Check it:
 **`null` — value does not exist:**
 
 ```js
-function findUser(id) {
+const findUser = (id) => {
   const user = db.get(id);
   return user ?? null;
-}
+};
 ```
 
 **Any meaningful type — outcome is directly expressible:**
@@ -111,30 +111,30 @@ function findUser(id) {
 Return whatever type naturally describes the result: a `string`, `boolean`, `number`, a user-defined class, a union, an array. Reach for a discriminated result only when the caller genuinely needs to distinguish success from failure.
 
 ```js
-function hasAttribute(name) {
+const hasAttribute = (name) => {
   return attributes.includes(name); // boolean is the meaningful value
-}
+};
 
-function getLabel(key) {
+const getLabel = (key) => {
   return LABELS[key] ?? null; // string | null — no wrapper needed
-}
+};
 
-function parseConfig(raw) {
+const parseConfig = (raw) => {
   return new Config(raw); // user-defined class is the meaningful value
-}
+};
 ```
 
 **Discriminated result — caller needs data and/or a reason:**
 
 ```js
-async function getDBRowsWith(col) {
+const getDBRowsWith = async (col) => {
   try {
     const r = await db.query({ col });
     return { ok: true, value: r };
   } catch (e) {
     return { ok: false, error: e.message };
   }
-}
+};
 
 // caller
 const result = await getDBRowsWith('email');
@@ -150,10 +150,10 @@ Libraries like [`neverthrow`](https://github.com/supermacro/neverthrow) or an `E
 **`throw` — unacceptable or unprocessable situation:**
 
 ```js
-function divide(a, b) {
+const divide = (a, b) => {
   if (b === 0) throw new Error('Division by zero — caller invariant violated');
   return a / b;
-}
+};
 ```
 
 Preserve cause when rethrowing:

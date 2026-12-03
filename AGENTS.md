@@ -1551,14 +1551,14 @@ Null-or-undefined check: `value === null || value === undefined`. Never rely on 
 
 #### Function declaration style
 
-- Top-level standalone functions: `function` keyword (hoists, readable top-down).
-- Callbacks, closures, inline arguments: `const` + arrow function.
+- Every function is a `const` + arrow function: top-level helpers, exported functions, callbacks and closures alike. Never the `function` keyword.
+- In a `.tsx` file, write a single type parameter as `<T,>` so the parser does not read it as JSX.
 
 ```js
-function processOrder(order) {
+const processOrder = (order) => {
   const valid = order.items.filter((item) => item.isAvailable);
   return valid.map((item) => item.price * item.quantity);
-}
+};
 ```
 
 #### Exports
@@ -1567,7 +1567,7 @@ function processOrder(order) {
 
 ```js
 // ✅ Good — one canonical name everywhere
-export function fetchUser(id) { ... }
+export const fetchUser = (id) => { ... };
 export const MAX_RETRIES = 3;
 
 import { fetchUser } from './user';
@@ -1624,10 +1624,10 @@ Check it:
 **`null` — value does not exist:**
 
 ```js
-function findUser(id) {
+const findUser = (id) => {
   const user = db.get(id);
   return user ?? null;
-}
+};
 ```
 
 **Any meaningful type — outcome is directly expressible:**
@@ -1635,30 +1635,30 @@ function findUser(id) {
 Return whatever type naturally describes the result: a `string`, `boolean`, `number`, a user-defined class, a union, an array. Reach for a discriminated result only when the caller genuinely needs to distinguish success from failure.
 
 ```js
-function hasAttribute(name) {
+const hasAttribute = (name) => {
   return attributes.includes(name); // boolean is the meaningful value
-}
+};
 
-function getLabel(key) {
+const getLabel = (key) => {
   return LABELS[key] ?? null; // string | null — no wrapper needed
-}
+};
 
-function parseConfig(raw) {
+const parseConfig = (raw) => {
   return new Config(raw); // user-defined class is the meaningful value
-}
+};
 ```
 
 **Discriminated result — caller needs data and/or a reason:**
 
 ```js
-async function getDBRowsWith(col) {
+const getDBRowsWith = async (col) => {
   try {
     const r = await db.query({ col });
     return { ok: true, value: r };
   } catch (e) {
     return { ok: false, error: e.message };
   }
-}
+};
 
 // caller
 const result = await getDBRowsWith('email');
@@ -1674,10 +1674,10 @@ Libraries like [`neverthrow`](https://github.com/supermacro/neverthrow) or an `E
 **`throw` — unacceptable or unprocessable situation:**
 
 ```js
-function divide(a, b) {
+const divide = (a, b) => {
   if (b === 0) throw new Error('Division by zero — caller invariant violated');
   return a / b;
-}
+};
 ```
 
 Preserve cause when rethrowing:
@@ -2903,10 +2903,10 @@ All custom code must be explicitly typed. If a third-party library ships without
 // ✅ return type declared, exported type available to consumers
 export type UserResult = { ok: true; value: User } | { ok: false; error: string };
 
-export async function fetchUser(id: string): Promise<UserResult> { ... }
+export const fetchUser = async (id: string): Promise<UserResult> => { ... };
 
 // ❌ inference only — contract is invisible to callers and breaks silently on refactor
-export async function fetchUser(id: string) { ... }
+export const fetchUser = async (id: string) => { ... };
 ```
 
 Third-party packages without `@types` are the only accepted exception. Annotate the call site with `// no types available for <package>` and move on.
@@ -2959,11 +2959,11 @@ When crossing a system boundary, provide a validation helper:
 ```ts
 const DIRECTIONS = ['north', 'south', 'east', 'west'] as const;
 
-function toDirection(raw: string): Direction | null {
+const toDirection = (raw: string): Direction | null => {
   return (DIRECTIONS as readonly string[]).includes(raw)
     ? (raw as Direction) // SAFETY: membership confirmed above
     : null;
-}
+};
 ```
 
 #### `unknown` for external data and caught errors
@@ -2971,14 +2971,14 @@ function toDirection(raw: string): Direction | null {
 HTTP responses, `JSON.parse`, event payloads, database rows — use `unknown` and type guards. Caught errors are `unknown`, not `Error`. Narrow with `instanceof` before use.
 
 ```ts
-function isUser(value: unknown): value is User {
+const isUser = (value: unknown): value is User => {
   return (
     typeof value === 'object' &&
     value !== null &&
     'id' in value &&
     'email' in value
   );
-}
+};
 
 } catch (err: unknown) {
   const message = err instanceof Error ? err.message : String(err);
@@ -3010,12 +3010,12 @@ Unconstrained `T` is a smell. If you know the shape, express it.
 
 ```ts
 // ❌ accepts anything, communicates nothing
-function first<T>(arr: T[]): T | undefined { ... }
+const first = <T,>(arr: T[]): T | undefined => { ... };
 
 // ✅ bounded when context demands it
-function findById<T extends { id: string }>(items: T[], id: string): T | undefined {
+const findById = <T extends { id: string }>(items: T[], id: string): T | undefined => {
   return items.find((item) => item.id === id);
-}
+};
 ```
 
 #### Don't reach for generics when a concrete type fits
@@ -3034,10 +3034,10 @@ A function returning `void` signals no information about success or failure. Tha
 
 ```ts
 // ❌ caller can't know if this worked
-function saveUser(user: User): void { ... }
+const saveUser = (user: User): void => { ... };
 
 // ✅ success/failure is explicit
-function saveUser(user: User): Promise<UserResult> { ... }
+const saveUser = (user: User): Promise<UserResult> => { ... };
 ```
 
 ---
