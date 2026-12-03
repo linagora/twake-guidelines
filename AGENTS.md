@@ -1087,7 +1087,7 @@ Create the log if the project (in a multi-log repository, the part) has none, wi
 
 - Title: `## YYYY-MM-DD, [Category] short title`. The date is the day of the decision.
 - Decision: one sentence, present tense, the rule as it now stands.
-- Decided by: who settled it, and a link to the source (PR, issue, review comment, message). When the source has no public link (a call, a private chat), name the person, the channel and the date. When you settled it alone, write `agent (session <id or PR link>), to be confirmed by <who>`, naming the person who must confirm it (the maintainer, or the designer for UX and UI).
+- Decided by: who settled it, and a link to the source that states the choice (PR, review comment, message). Link an issue only when the issue itself states the choice, never one that only names the task: a choice made while coding cites its PR, even when the PR delivers one step of an issue. When the source has no public link (a call, a private chat), name the person, the channel and the date. When you settled it alone, write `agent (session <id or PR link>), to be confirmed by <who>`, naming the person who must confirm it (the maintainer, or the designer for UX and UI).
 - Why: one line.
 - Scope: desktop, mobile or both, and the screens or modules it covers. In a multi-log repository, also the other parts it touches.
 
