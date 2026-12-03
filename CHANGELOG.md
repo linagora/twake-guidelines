@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.28.0](https://github.com/linagora/twake-guidelines/compare/v0.27.2...v0.28.0) (2026-12-03)
+
+
+### Features
+
+* align javascript, react, git and decisions rules with apps ([a788045](https://github.com/linagora/twake-guidelines/commit/a788045a24caf4e84614bf64cabc2e44624fa1a3))
+* **git-conventions:** Write PR bodies as Context, Approach and Technical points ([f23f737](https://github.com/linagora/twake-guidelines/commit/f23f737b3b4941977a288edde3ab67e2deb9d921))
+* **javascript:** Declare every function as an arrow ([1b01434](https://github.com/linagora/twake-guidelines/commit/1b0143442d4fb43d5670d58dba53e9ab9dc9dfd3))
+* **javascript:** Let each repo set the export style of components ([728cfbc](https://github.com/linagora/twake-guidelines/commit/728cfbc10e3c8e6c8703462707fa517250e13256))
+* **react:** Allow one inline style property as a last resort ([4a15ad9](https://github.com/linagora/twake-guidelines/commit/4a15ad9ce6ac87a00f51c826bf26838511726b10))
+
+
+### Bug Fixes
+
+* **decisions:** Cite the source that states the choice, not the issue ([c826c3c](https://github.com/linagora/twake-guidelines/commit/c826c3c873618e22ac9d3ef061cae5c8a19d7f73))
+
 ## [0.27.2](https://github.com/linagora/twake-guidelines/compare/v0.27.1...v0.27.2) (2026-12-01)
 
 
