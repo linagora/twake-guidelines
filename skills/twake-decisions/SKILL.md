@@ -29,15 +29,26 @@ Search the log before you ask a question, propose a change, or reopen a choice. 
 
 ## What is a decision
 
-A decision is a choice that binds more than the current change. Record it when either holds:
+A decision is a choice that a person took, that later work must respect, and that reading the code does not give. For example:
 
-- someone other than you settled it: the product owner or a maintainer answers a question, the designer sets a rule, a review settles a point (a reviewer asks for X, the author agrees or argues, the outcome is the decision);
-- it sets something a later change must respect: a behaviour the user sees, a contract with another app or service, the architecture, the infrastructure, a product or design rule.
+- Product or design: every modal of the app can be dragged, so the next modal is draggable too.
+- Tech: no optimistic update, the screen waits for the update to come back on the websocket channel.
 
-Choices that stay inside the code of the change are not decisions, for example:
+Record a choice only when it passes both tests:
 
-- naming a helper, or splitting a component into two files;
-- picking `map` over a loop, or the order of two independent checks.
+- It shapes how the product or the code works beyond the lines of this change: a product or design rule, a behaviour the user sees, a contract with another app or service, the architecture, the infrastructure. A choice made while designing a feature counts, even when no other feature reuses it.
+- A person took it knowingly, among real options: the options were laid out to them (in a question, a plan, a review) and they picked one or approved the recommendation. A choice you made without asking is not recorded: when it seems to bind later work, ask instead of logging it.
+
+Most changes add no entry. The log being mandatory means you search it and record the decisions that are taken, not that every commit or PR adds one. These are not decisions, they belong in the commit message and in a test:
+
+- what the task asks for: a request to make a change is not a choice among options, and the person who asks did not decide a rule by asking;
+- a bug fix, or a change that brings back the behaviour that was already intended;
+- what the change does, or how it does it: an entry that restates the diff or the commit message;
+- a step that a library or its upgrade requires (an import, a renamed option, a configuration line);
+- what the change costs the consumers of a package: write it in the commit message, with a `BREAKING CHANGE:` footer when it breaks them;
+- a choice that stays inside the code of the change: naming a helper, splitting a component into two files, picking `map` over a loop.
+
+When you hesitate, do not write the entry. Name in your report the choices you made alone, so a person can confirm them or ask for an entry.
 
 Write the entry in the log in the same commit (or at least the same PR) as the change it explains. A decision taken with no code change (a question answered, a change refused) gets its own commit.
 
@@ -56,11 +67,9 @@ Create the log if the project (in a multi-log repository, the part) has none, wi
 
 - Title: `## YYYY-MM-DD, [Category] short title`. The date is the day of the decision.
 - Decision: one sentence, present tense, the rule as it now stands.
-- Decided by: who settled it, and a link to the source that states the choice (PR, review comment, message). Link an issue only when the issue itself states the choice, never one that only names the task: a choice made while coding cites its PR, even when the PR delivers one step of an issue. When the source has no public link (a call, a private chat), name the person, the channel and the date. When you settled it alone, write `agent (session <id or PR link>), to be confirmed by <who>`, naming the person who must confirm it (the maintainer, or the designer for UX and UI).
+- Decided by: who settled it, and a link to the source that states the choice (PR, review comment, message). Link an issue only when the issue itself states the choice, never one that only names the task: a choice settled while coding cites the PR where a person approved it, even when the PR delivers one step of an issue. When the source has no public link (a call, a private chat), name the person, the channel and the date.
 - Why: one line.
 - Scope: desktop, mobile or both, and the screens or modules it covers. In a multi-log repository, also the other parts it touches.
-
-A question still waiting for an answer is an entry too: title `## YYYY-MM-DD, [Category] Pending: short title`, the options instead of the decision, and who must decide. When it is settled, write a new entry whose Decision line starts with `Replaces the pending question of YYYY-MM-DD, "<title>".`
 
 ## Categories
 
