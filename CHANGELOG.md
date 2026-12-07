@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.1](https://github.com/linagora/twake-guidelines/compare/v0.29.0...v0.29.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **decisions:** Record only the decisions a person took ([2f24763](https://github.com/linagora/twake-guidelines/commit/2f2476360515c1fc59a3cfb59a84e8d91dccfc23))
+
 ## [0.29.0](https://github.com/linagora/twake-guidelines/compare/v0.28.0...v0.29.0) (2026-12-07)
 
 
