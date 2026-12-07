@@ -70,7 +70,7 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-prune-tests` | All stacks | Delete tests that guard no behaviour: tied to the past, to nothing, or to the implementation; duplicates; production code only tests used |
 | `twake-frontend-lib-workflow` | React apps consuming cozy-* / twake-* libs | No hand-edits to `node_modules`, yarn link / rlink via cozy-libs monorepo |
 | `twake-cozy-client` | Apps querying a Cozy stack | No direct collection access, Q() + useQuery/client.query, shared queries module, alias naming, mandatory fetchPolicy, sortBy/indexFields invariants |
-| `twake-git-conventions` | All stacks | Conventional Commits, atomic commits, structured PR workflow with Summary-only bodies |
+| `twake-git-conventions` | All stacks | Conventional Commits, atomic commits, structured PR workflow with Context / Approach / Technical points bodies |
 | `twake-start` | All stacks | Sync the detected default branch (main or master), pull, cut a feat/fix/chore branch before writing code |
 | `twake-cozy-dev-env` | Cozy-web local dev | Boot cozy-stack + CouchDB + SSO via twake-workplace-docker, serve the locally-watched app, provision via SCIM, seed via ACH |
 | `twake-package-manager-audit` | Any npm / yarn / pnpm project | Detect the package manager, clear audit vulns by upgrading real deps only (no overrides/resolutions), defer the rest, one PR per project |
@@ -80,7 +80,7 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-app-integrations` | Apps that need another app | Apps never know each other: cozy-stack intents through cozy-interapp (and twake-sdk outside the stack) when another app acts for the user, manifest declaration, handler page, caller; RabbitMQ to sync data |
 | `twake-bender-scripts` | Bender instance administration | Agent never calls the Bender API nor sees a token: writes curl scripts (app updates, source changes, context and instance flags) the user runs and pastes back |
 | `twake-figma-mockups` | Figma mockups | Library Twake instances only, colours and spacing bound to its variables, its text styles and icons, an audit before handing over |
-| `twake-decisions` | All projects | Every decision recorded in `docs/decisions.md`, append-only, in the commit that applies it, with a category, who decided and the source; searched before asking or proposing |
+| `twake-decisions` | All projects | Only the decisions a person took go in `docs/decisions.md` (not a bug fix, nor what the diff already says), append-only, in the commit that applies them, with a category, who decided and the source; searched before asking or proposing |
 
 ### Planned
 
