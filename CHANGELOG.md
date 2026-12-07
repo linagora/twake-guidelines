@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.29.0](https://github.com/linagora/twake-guidelines/compare/v0.28.0...v0.29.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* AGENTS.md is no longer published. Setups that point at the raw AGENTS.md URL or at a copy of the file must install the Claude Code or OpenCode plugin, or list the SKILL.md files they need in the OpenCode `instructions` setting.
+
+### Miscellaneous Chores
+
+* Remove aggregated AGENTS.md ([23d9581](https://github.com/linagora/twake-guidelines/commit/23d9581ede53162d82f13efe9a2934052ade2218))
+
 ## [0.28.0](https://github.com/linagora/twake-guidelines/compare/v0.27.2...v0.28.0) (2026-12-03)
 
 
