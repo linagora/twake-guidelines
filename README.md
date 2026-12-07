@@ -96,6 +96,19 @@ Each skill lives in `skills/<name>/SKILL.md` with YAML frontmatter (`name`, `des
 
 A skill too large for one file can keep supporting material in `skills/<name>/references/`, and link to it with a plain relative path (`references/foo.md`).
 
+### Evals
+
+A skill can prove its rules with live evals in `skills/<name>/evals/evals.json`: each case gives an agent a task, then checks its answer. See `skills/twake-decisions/evals/` for an example.
+
+On a pull request that changes a skill or its evals, the `Skill live evals` workflow runs the cases of that skill on Claude Code with [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator), three attempts per case, and fails when the result is not PASS. Each attempt is a paid agent session, so keep the cases few and prefer deterministic `checks` to judged `assertions`.
+
+To run them locally, with Docker running and `ANTHROPIC_API_KEY` set:
+
+```bash
+uv tool install --python 3.13 "skillevaluator[tier3]==1.2.1"
+SKILL_EVAL_LLM_PROVIDER=anthropic skillevaluator tier3 evaluate skills/<name> --agents claude-code --env-mode docker --skip-baseline
+```
+
 ### What should go here?
 
 It is generic Twake conventions (git, React, JavaScript/TypeScript, testing)?
