@@ -8,7 +8,7 @@
     {
       "name": "twake-guidelines",
       "source": "./",
-      "description": "Twake coding guidelines — React, JavaScript, Cozy Client, Java, Go, Git conventions"
+      "description": "Twake coding guidelines — React, JavaScript, Cozy Client, Git conventions"
     }
   ]
 }

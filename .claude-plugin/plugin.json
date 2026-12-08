@@ -1,7 +1,7 @@
 {
   "name": "twake-guidelines",
   "version": "0.29.2",
-  "description": "Linagora Twake coding guidelines as Claude Code skills — React, JavaScript, Cozy Client, Java, Go, Git conventions",
+  "description": "Linagora Twake coding guidelines as Claude Code skills — React, JavaScript, Cozy Client, Git conventions",
   "author": {
     "name": "Linagora",
     "url": "https://github.com/linagora"
