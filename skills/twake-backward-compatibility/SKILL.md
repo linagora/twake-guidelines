@@ -11,11 +11,11 @@ Published packages are the one place a breaking change is allowed, with the `BRE
 
 ## 1. Map what the change touches
 
-List every other service the change reads from or writes to: routes, response fields, RabbitMQ messages, well-known keys, env vars, ingress paths. For each one, answer "live everywhere: yes / no".
+List every other service the change reads from or writes to: routes, response fields, RabbitMQ messages, well-known keys, env vars, ingress paths. For each one, answer "live everywhere: yes / no" for the deployments you can check.
 
-A yes needs proof: a probe of the live endpoint, or the deploy repo of each deployment when you can read it. On-prem installs outside Linagora count too, and nobody can see them. Without proof, the answer is no.
+A yes needs proof: a probe of the live endpoint, or the deploy repo of each deployment you can read. A deployment you cannot check answers no. Installs you cannot see, such as a customer's on-prem, get the minimum version of the dependency, written in the PR and the deploy notes of the change (step 3), so whoever upgrades knows what to upgrade with it.
 
-The step is done when every dependency has an answer.
+The step is done when every dependency has an answer and a minimum version.
 
 ## 2. Gate what is not live everywhere
 
@@ -51,6 +51,7 @@ The PR body says, in plain words:
 
 - "Not a breaking change", and what keeps it compatible: the switch, or expand then contract;
 - the switch, its default, and what each value does;
+- the minimum version of each dependency, also written in the deploy notes of the repo;
 - the deploy order the switch needs (for example: side service, then chart, then the well-known key), and what happens if a step lands early.
 
 When a review raises a rollout risk, ask the user to choose the rollout option and write the chosen deploy order in the PR. The choice is theirs to make, not the agent's.
