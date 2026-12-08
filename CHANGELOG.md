@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.29.3](https://github.com/linagora/twake-guidelines/compare/v0.29.2...v0.29.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **cozy-client:** Make the examples follow the rules of the skill ([7d54680](https://github.com/linagora/twake-guidelines/commit/7d54680908cb546d59cecc1eb2821937ab97cec1))
+* **frontend-lib-workflow:** Stop placing cozy-ui in cozy-libs ([d6b961e](https://github.com/linagora/twake-guidelines/commit/d6b961e4d39bccb57705a5cef01ce32be8d057b5))
+* **javascript:** Close the code fence of the null example ([6c57608](https://github.com/linagora/twake-guidelines/commit/6c5760864619a8eb0f78e16761ef5a12e3717f61))
+* **javascript:** Name the async database example with the fetch prefix ([af559e7](https://github.com/linagora/twake-guidelines/commit/af559e75a5561be764c27db43e98f7db80b8764d))
+* **migrate-to-twake-mui:** Drop "one commit" from the headline ([eeac3dc](https://github.com/linagora/twake-guidelines/commit/eeac3dc9fd6964aeb61f057b4a6596712850b209))
+* **testing:** Correct the matcher name in the description ([5bed572](https://github.com/linagora/twake-guidelines/commit/5bed5723b847fb74100205245d3f62453046b145))
+* **typescript:** Return null in the generics examples ([fe2ec4c](https://github.com/linagora/twake-guidelines/commit/fe2ec4cb3774df8e33274159b1a61b0bb395e4ef))
+
 ## [0.29.2](https://github.com/linagora/twake-guidelines/compare/v0.29.1...v0.29.2) (2026-12-08)
 
 
