@@ -47,6 +47,7 @@ Most changes add no entry. The log being mandatory means you search it and recor
 - a step that a library or its upgrade requires (an import, a renamed option, a configuration line);
 - what the change costs the consumers of a package: write it in the commit message, with a `BREAKING CHANGE:` footer when it breaks them;
 - a choice that stays inside the code of the change: naming a helper, splitting a component into two files, picking `map` over a loop.
+- a code review rule the repository keeps in its own review instructions (`REVIEW.md`, the review section of `AGENTS.md`): it lives there, and the log does not repeat it.
 
 When you hesitate, do not write the entry. Name in your report the choices you made alone, so a person can confirm them or ask for an entry.
 
