@@ -199,6 +199,7 @@ const findUser = (id) => users.find(u => u.id === id) ?? null
 
 // ❌ Avoid — ambiguous whether the function even ran
 const findUser = (id) => users.find(u => u.id === id)  // returns undefined
+```
 
 ## Dates
 
