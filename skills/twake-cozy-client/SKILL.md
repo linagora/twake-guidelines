@@ -20,8 +20,10 @@ Calling `client.collection('io.cozy.x').all()` (or `.find`, `.get`, `.create`, .
 const { data } = await client.collection('io.cozy.files').all()
 
 // ✅ Go through the query layer
-const filesQuery = Q('io.cozy.files')
-const { data } = await client.query(filesQuery)
+const { data } = await client.fetchQueryAndGetFromState({
+  definition: Q('io.cozy.files'),
+  options: { as: 'io.cozy.files', fetchPolicy }
+})
 ```
 
 Direct collection access is acceptable only inside library plumbing (`cozy-client`, `cozy-stack-client`), never in app code.
@@ -129,10 +131,10 @@ import CozyClient, { Q } from 'cozy-client'
 
 const defaultFetchPolicy = CozyClient.fetchPolicies.olderThan(60 * 1000)
 
-export const buildFilesByFolderQuery = (folderId) => ({
+export const buildFilesInFolderQuery = (folderId) => ({
   definition: Q('io.cozy.files')
-    .where({ dir_id: folderId, name: { $gt: null } })
-    .indexFields(['dir_id', 'name'])
+    .where({ dir_id: folderId, type: 'file', name: { $gt: null } })
+    .indexFields(['dir_id', 'type', 'name'])
     .sortBy([{ name: 'asc' }])
     .limitBy(100),
   options: {
@@ -146,10 +148,10 @@ export const buildFilesByFolderQuery = (folderId) => ({
 // src/components/FolderView.jsx
 import { useQuery } from 'cozy-client'
 
-import { buildFilesByFolderQuery } from 'src/queries'
+import { buildFilesInFolderQuery } from 'src/queries'
 
 export const FolderView = ({ folderId }) => {
-  const filesQuery = buildFilesByFolderQuery(folderId)
+  const filesQuery = buildFilesInFolderQuery(folderId)
   const { data } = useQuery(filesQuery.definition, filesQuery.options)
   ...
 }
