@@ -37,7 +37,7 @@ Clone the relevant repo before going further.
 Use `yarn link`, or `rlink` when the library repo ships that helper (it wraps linking plus a watch build).
 
 ```bash
-# In the library checkout (e.g. cozy-libs/packages/cozy-ui)
+# In the library checkout (e.g. your cozy-ui clone)
 yarn link
 
 # In your consuming app
