@@ -132,11 +132,11 @@ Unconstrained `T` is a smell. If you know the shape, express it.
 
 ```ts
 // ❌ accepts anything, communicates nothing
-const first = <T,>(arr: T[]): T | undefined => { ... };
+const first = <T,>(arr: T[]): T | null => { ... };
 
 // ✅ bounded when context demands it
-const findById = <T extends { id: string }>(items: T[], id: string): T | undefined => {
-  return items.find((item) => item.id === id);
+const findById = <T extends { id: string }>(items: T[], id: string): T | null => {
+  return items.find((item) => item.id === id) ?? null;
 };
 ```
 
