@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.29.2](https://github.com/linagora/twake-guidelines/compare/v0.29.1...v0.29.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **decisions:** leave the review rules a repository keeps out of its log ([285141e](https://github.com/linagora/twake-guidelines/commit/285141eecea22b6f84f420a76184a12430f8a648))
+* **decisions:** Leave the review rules a repository keeps out of its log ([7fe0158](https://github.com/linagora/twake-guidelines/commit/7fe01585701b24e224f57a2d605f83684944d3dc))
+
 ## [0.29.1](https://github.com/linagora/twake-guidelines/compare/v0.29.0...v0.29.1) (2026-12-07)
 
 
