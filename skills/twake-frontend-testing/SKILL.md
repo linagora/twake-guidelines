@@ -1,6 +1,6 @@
 ---
 name: twake-frontend-testing
-description: Use when writing, reviewing, or refactoring frontend tests in Twake/Cozy React projects. Enforces @testing-library/react (never Enzyme or TestCafe), data-testid attributes, queryBy + toBeInDocument()/toBe(null) patterns, colocated *.spec files (no __tests__ folders), and bans snapshot tests.
+description: Use when writing, reviewing, or refactoring frontend tests in Twake/Cozy React projects. Enforces @testing-library/react (never Enzyme or TestCafe), data-testid attributes, queryBy + toBeInTheDocument()/toBe(null) patterns, colocated *.spec files (no __tests__ folders), and bans snapshot tests.
 ---
 
 # Frontend Testing (Twake / Cozy)
