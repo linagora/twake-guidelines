@@ -235,7 +235,7 @@ function Dots() {
   )
 }
 
-function Room(s: S) {
+function Room({ s }: { s: S }) {
   return (
     <section className="tc-room-pane">
       <header className="tc-room-head">
@@ -333,6 +333,13 @@ function Room(s: S) {
 
 /* ---- Scene ---- */
 
+function previewOf(s: S) {
+  if (s.replied) return 'Emma: ' + REPLY
+  if (s.sent) return 'You: ' + MINE
+  if (s.asked) return 'Emma: ' + ASK
+  return 'Nina: Checking the dark theme now'
+}
+
 export default function TwakeChatDemo() {
   return (
     <Stage
@@ -348,7 +355,7 @@ export default function TwakeChatDemo() {
       keys="bottom-right"
     >
       {(s, _rect, layout) => {
-        const preview = s.replied ? `Emma: ${REPLY}` : s.sent ? `You: ${MINE}` : s.asked ? `Emma: ${ASK}` : 'Nina: Checking the dark theme now'
+        const preview = previewOf(s)
         return (
           <Window className="tc-win">
             <div className="tc-app">
@@ -365,7 +372,7 @@ export default function TwakeChatDemo() {
               </header>
               <div className="tc-body">
                 {layout === 'wide' && <RoomList preview={preview} />}
-                <Room {...s} />
+                <Room s={s} />
                 {layout === 'wide' && (
                 <aside className="tc-info" aria-hidden>
                   <Face who="ds" size={56} />

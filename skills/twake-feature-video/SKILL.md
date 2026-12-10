@@ -20,33 +20,31 @@ git clone https://github.com/benjitaylor/skills.git
 cd skills/stageshow && npm install      # the stageshow workshop; read its SKILL.md
 ```
 
-Needs Node 20.19+, Chrome, and `ffmpeg`. Copy this skill's examples in: `cp -R <this skill>/references/twake-web <this skill>/references/twake-mobile examples/`, then start the player:
-
-```bash
-node node_modules/vite/bin/vite.js playground --config playground/vite.config.ts --port 5199 --strictPort
-```
+Needs Node 20.19+, Chrome, and `ffmpeg`. Copy this skill's examples in: `cp -R <this skill>/references/twake-web <this skill>/references/twake-mobile examples/`, then start the player as its SKILL.md says (Vite, port 5199, strict port).
 
 Restart Vite after adding an example folder (the example list is read at start).
 
 ## Make the video
 
-1. **Read the feature in the app code**: the widgets, their theme, the strings (`assets/l10n/intl_en.arb` for mobile). Use real colors, sizes and texts. Never invent a look.
+1. **Read the feature in the app code**: the widgets, their theme, the strings (the English `.arb` strings file for mobile). Use real colors, sizes and texts. Never invent a look.
 2. **Pick the frame.** Mobile: `Phone` from the stageshow kit, one portrait stage (540 x 960, phone 430 wide, centered; 9:16 video 1080 x 1920, no margins to crop). Web: a window, landscape 1920 x 1080.
 3. **Write the example**: copy `references/twake-web/` (a room, a reply) or `references/twake-mobile/` (iPhone, a long press) as the starting point; both are self-contained (no shared CSS, no icon package). Change the story. Three to five beats: context, the action (long press, tap), the result. Show only the feature.
 4. **Check a still** at the end state, then fix what the checker reports:
-   `node scripts/film.mjs "http://localhost:5199/?capture=<example>" --select '#example' --at done --still --out shots/<example>.png`
+   `node film.mjs "http://localhost:5199/?capture=<example>" --select '#example' --at done --still --out <example>.png`
 5. **Record and export** (portrait example; `rec.cjs` is in `references/`, run from the workshop folder):
 
 ```bash
 EX=<example> node <this skill>/references/rec.cjs 1080 1920 <outdir> <duration ms + 2500>
+O=<outdir>/<example>
+MP4="$O.mp4"; STRIP="$O-strip.png"
 V=$(ls <outdir>/*.webm)
-ffmpeg -y -loglevel error -ss 0.9 -i "$V" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart out/<example>.mp4
-ffmpeg -y -loglevel error -i out/<example>.mp4 -vf "fps=1/1.6,scale=360:-1,tile=4x2" -frames:v 1 shots/<example>-strip.png
+ffmpeg -y -loglevel error -ss 0.9 -i "$V" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "$MP4"
+ffmpeg -y -loglevel error -ss 0.9 -i "$V" -vf "fps=0.625,scale=360:-1,tile=4x2" -frames:v 1 "$STRIP"
 ```
 
-   Landscape: record `1920 1200` with `FRAME_H=1080`, then add `-vf "crop=1920:1080:0:0"` to the first ffmpeg. GIF: `fps=20,scale=960:-1` with a palette.
+   Landscape: record `1920 1200` with `FRAME_H=1080`, then crop the top-left 1920 x 1080 with the ffmpeg crop filter in the first command. GIF: 20 fps, 960 px wide, with a palette.
 6. **Look at the strip**, then play the MP4. Compare one frame to a real screenshot of the app (mobile: simulator). Fix the gaps.
-7. Write `REHEARSAL.md` next to the example: what comes from the app, what does not.
+7. Write a rehearsal note (as the examples do) next to the example: what comes from the app, what does not.
 
 ## Pitfalls
 

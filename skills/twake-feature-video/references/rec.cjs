@@ -6,6 +6,18 @@
 // frame so the frame never shows a grey band, and crop after.
 const { chromium } = require(process.cwd() + '/node_modules/playwright-core')
 
+// Run in the page. The stage is narrower than a portrait frame: paint the page with its own background, no white bands.
+function fillExample() {
+  document.querySelector('#example').setAttribute('data-ss-fill', '')
+  const bg = getComputedStyle(document.querySelector('.ss-stage')).backgroundColor
+  document.documentElement.style.background = bg
+  document.body.style.background = bg
+}
+
+function stageRect() {
+  return document.querySelector('.ss-stage').getBoundingClientRect()
+}
+
 ;(async () => {
   const [w, h, out, dur] = [+process.argv[2], +process.argv[3], process.argv[4], +process.argv[5]]
   const example = process.env.EX
@@ -19,23 +31,15 @@ const { chromium } = require(process.cwd() + '/node_modules/playwright-core')
     viewport: { width: w, height: h },
     recordVideo: { dir: out, size: { width: w, height: h } },
   })
-  await ctx.addInitScript(([fw, fh]) => {
-    document.addEventListener('DOMContentLoaded', () => {
-      const s = document.createElement('style')
-      s.textContent = `html,body{margin:0;padding:0;background:#fff;overflow:hidden} #root,#example{width:${fw}px;height:${fh}px;margin:0;padding:0;display:grid;place-items:center}`
-      document.head.appendChild(s)
-    })
-  }, [w, frameH])
   const page = await ctx.newPage()
-  await page.goto(`http://localhost:${process.env.PORT || 5199}/?capture=${example}`)
+  const port = process.env.PORT || 5199
+  await page.goto('http://localhost:' + port + '/?capture=' + example)
   await page.waitForSelector('#example')
-  await page.evaluate(() => {
-    document.querySelector('#example').setAttribute('data-ss-fill', '')
-    // The stage is narrower than a portrait frame: paint the page with its own background, no white bands
-    document.documentElement.style.background = document.body.style.background = getComputedStyle(document.querySelector('.ss-stage')).backgroundColor
-  })
+  const box = 'width:' + w + 'px;height:' + frameH + 'px;margin:0;padding:0;display:grid;place-items:center'
+  await page.addStyleTag({ content: 'html,body{margin:0;padding:0;background:#fff;overflow:hidden} #root,#example{' + box + '}' })
+  await page.evaluate(fillExample)
   await page.waitForTimeout(dur)
-  console.log(JSON.stringify(await page.evaluate(() => document.querySelector('.ss-stage').getBoundingClientRect())))
+  console.log(JSON.stringify(await page.evaluate(stageRect)))
   await ctx.close()
   await browser.close()
 })()
