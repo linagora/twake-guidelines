@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.30.1](https://github.com/linagora/twake-guidelines/compare/v0.30.0...v0.30.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **bender-scripts:** Drop force from the update example ([686a5a1](https://github.com/linagora/twake-guidelines/commit/686a5a111cc5a7d3eec25056a40280a1b9b0366b))
+* **git-conventions:** Stop calling the PR body text a bullet ([8c1c9b1](https://github.com/linagora/twake-guidelines/commit/8c1c9b1825008f907079059e147030a0226da6ec))
+* **javascript-naming:** Prefix the folder parameter in the alias example ([cbd9e16](https://github.com/linagora/twake-guidelines/commit/cbd9e16e42db004190df458c8d53578733d78e34))
+* **package-manager-audit:** Follow the PR body structure of git-conventions ([c8346e7](https://github.com/linagora/twake-guidelines/commit/c8346e76ec86034a06c2605e7b70682ec467405a))
+* **typescript:** Remove the introduction that states no rule ([2002880](https://github.com/linagora/twake-guidelines/commit/2002880c5372bd89677d1fe4f3b93ffa31866b7f))
+
 ## [0.30.0](https://github.com/linagora/twake-guidelines/compare/v0.29.3...v0.30.0) (2026-12-10)
 
 
