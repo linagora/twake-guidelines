@@ -1,0 +1,6 @@
+version: 2
+rules:
+  - id: "LP1"
+    path: "references/rec.cjs"
+    message: "*env*"
+    reason: "The recording script reads PORT, EX and FRAME_H from the environment; nothing else."
