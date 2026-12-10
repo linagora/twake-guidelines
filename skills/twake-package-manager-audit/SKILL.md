@@ -67,5 +67,5 @@ If a check breaks because of one upgrade, roll back THAT upgrade and move the fi
 Follow `twake-git-conventions`. Never bundle multiple projects.
 
 - Branch: `chore/audit-<project>`.
-- Body bullets: patched count, upgraded packages with new versions, deferred findings (advisory, why no clean fix exists, upstream lib to chase).
+- Body: the Context / Approach / Technical points structure of `twake-git-conventions`. Technical points lists the patched count, the upgraded packages with their new versions, and the deferred findings (advisory, why no clean fix exists, upstream lib to chase).
 - Keep the diff to audit-driven changes only. No incidental cleanup.
