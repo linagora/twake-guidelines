@@ -96,7 +96,7 @@ Check it:
 |---|---|---|
 | `null` | Value is non-existent | `findUser(id): User \| null` |
 | Any meaningful type (`string`, `boolean`, `number`, user-defined class, union, …) | Outcome is directly expressible without wrapping | `hasAttribute(name): boolean`, `getLabel(): string`, `parse(): Config` |
-| `{ ok: true, value: T } \| { ok: false, error: string }` | Complex outcome where the caller needs data or a reason | `getDBRowsWith(col)` |
+| `{ ok: true, value: T } \| { ok: false, error: string }` | Complex outcome where the caller needs data or a reason | `fetchDBRowsWith(col)` |
 | `throw` | Internal invariant violated or situation is unprocessable | division by zero, corrupt state |
 
 **`null` — value does not exist:**
@@ -129,7 +129,7 @@ const parseConfig = (raw) => {
 **Discriminated result — caller needs data and/or a reason:**
 
 ```js
-const getDBRowsWith = async (col) => {
+const fetchDBRowsWith = async (col) => {
   try {
     const r = await db.query({ col });
     return { ok: true, value: r };
@@ -139,7 +139,7 @@ const getDBRowsWith = async (col) => {
 };
 
 // caller
-const result = await getDBRowsWith('email');
+const result = await fetchDBRowsWith('email');
 if (!result.ok) {
   logger.warn(result.error);
   return;
@@ -199,6 +199,7 @@ const findUser = (id) => users.find(u => u.id === id) ?? null
 
 // ❌ Avoid — ambiguous whether the function even ran
 const findUser = (id) => users.find(u => u.id === id)  // returns undefined
+```
 
 ## Dates
 

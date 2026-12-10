@@ -5,7 +5,7 @@ description: Use when migrating one cozy-ui component to twake-mui / twake-ui (M
 
 # Migrate a cozy-ui component to twake-mui
 
-**One invocation = one component = one commit = one PR.** If the user names several
+**One invocation = one component = one PR.** If the user names several
 components, do the first and say the others need their own invocation. Never batch.
 
 **Input:** `/migrate-to-twake-mui <ComponentName> [extra guidelines]`.

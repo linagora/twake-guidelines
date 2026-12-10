@@ -62,9 +62,9 @@ Without the plugin, point `instructions` at the specific files you want:
 
 | Skill | Applies to | Summary |
 |---|---|---|
-| `twake-react-conventions` | React / JS frontend | Functional components, named exports, twake-mui first then cozy-ui, no inline styles |
+| `twake-react-conventions` | React / JS frontend | Functional components, twake-mui first then cozy-ui, inline style only as a one-property last resort |
 | `twake-javascript-conventions` | JS / TS | async/await, null over undefined, Intl/date-fns (not moment), AppLinker |
-| `twake-typescript-conventions` | JS / TS | async/await, null over undefined, Intl/date-fns (not moment), AppLinker |
+| `twake-typescript-conventions` | TS | Delta over the JavaScript conventions: explicit and exported types, type vs interface, unknown in catch, satisfies, strict mode, string unions over enums, no any / @ts-ignore |
 | `twake-javascript-naming` | JS / TS | Function prefixes, cozy-client query `as`, import order |
 | `twake-frontend-testing` | Frontend tests | testing-library, data-testid, queryBy, colocated specs, no snapshots |
 | `twake-prune-tests` | All stacks | Delete tests that guard no behaviour: tied to the past, to nothing, or to the implementation; duplicates; production code only tests used |
@@ -78,6 +78,8 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-create-app` | New Cozy-web app | Decide pure cozy app vs coquille (external backend) by where the backend lives, scaffold from cozy-app-template, wire mandatory Sentry (DSN + release), set up registry publish CI (cozy-app-publish, REGISTRY_TOKEN, tag-driven channels), watch prod CSP |
 | `twake-react-app` | Twake React front-end apps | React 19, twake-mui only (local `@/ds/` for gaps), TanStack Query or cozy-client by backend, Rsbuild, React Router, hexagonal layout, twake-i18n in 7 languages, mandatory OIDC, RGAA / EN 301 549, dockerised self-testing stack |
 | `twake-app-integrations` | Apps that need another app | Apps never know each other: cozy-stack intents through cozy-interapp (and twake-sdk outside the stack) when another app acts for the user, manifest declaration, handler page, caller; RabbitMQ to sync data |
+| `twake-mobile-login` | Mobile apps | Three-entry welcome screen, system in-app browser (never a WebView), app-specific redirect scheme, SSO discovery, Cozy Stack token through the cloudery or token exchange |
+| `twake-mobile-universal-links` | Mobile apps | Universal links / App Links on `links.twake.app`: shared `.well-known` files on the registry, Android intent filter, iOS associated domains, cloudery allowlist, server side deployed first |
 | `twake-backward-compatibility` | Changes another service or a deployment depends on | Works with what is live on every deployment today: dependencies count as missing without proof, missing ones sit behind an explicit switch (never inferred from a 404, especially across origins), contracts change additively then expand and contract, the PR states why it is not breaking and the deploy order |
 | `twake-bender-scripts` | Bender instance administration | Agent never calls the Bender API nor sees a token: writes curl scripts (app updates, source changes, context and instance flags) the user runs and pastes back |
 | `twake-figma-mockups` | Figma mockups | Library Twake instances only, colours and spacing bound to its variables, its text styles and icons, an audit before handing over |
@@ -159,6 +161,8 @@ twake-guidelines/
 │   └── twake-create-app/SKILL.md
 │   └── twake-react-app/SKILL.md
 │   └── twake-app-integrations/SKILL.md
+│   └── twake-mobile-login/SKILL.md
+│   └── twake-mobile-universal-links/SKILL.md
 │   └── twake-backward-compatibility/SKILL.md
 │   └── migrate-to-twake-mui/SKILL.md
 │   └── twake-bender-scripts/SKILL.md
