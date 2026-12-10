@@ -41,10 +41,10 @@ Q('io.cozy.files').as('io.cozy.files')
 // ✅ Query targeting one document by its id (no prefix for id, no trailing slash)
 Q('io.cozy.files').getById(id).as(`io.cozy.files/${id}`)
 
-// ✅ Single identifying parameter — no prefix needed
+// ✅ Any parameter other than the document id is prefixed by its name
 Q('io.cozy.files')
   .where({ dir_id: folderId })
-  .as(`io.cozy.files/${folderId}`)
+  .as(`io.cozy.files/dir/${folderId}`)
 ```
 
 ## Import organization
