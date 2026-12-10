@@ -81,6 +81,9 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-mobile-login` | Mobile apps | Three-entry welcome screen, system in-app browser (never a WebView), app-specific redirect scheme, SSO discovery, Cozy Stack token through the cloudery or token exchange |
 | `twake-mobile-universal-links` | Mobile apps | Universal links / App Links on `links.twake.app`: shared `.well-known` files on the registry, Android intent filter, iOS associated domains, cloudery allowlist, server side deployed first |
 | `twake-backward-compatibility` | Changes another service or a deployment depends on | Works with what is live on every deployment today: dependencies count as missing without proof, missing ones sit behind an explicit switch (never inferred from a 404, especially across origins), contracts change additively then expand and contract, the PR states why it is not breaking and the deploy order |
+| `twake-release` | Releasing a service, app or library | Tag format read from CI, a version bumped by hand only gets tagged, version commit straight to `main`, publish run watched until green, production fixes from a maintenance line |
+| `twake-deploy` | Deploying to dev, staging or production | Dev, then staging, then production, verified at each stop; new config, secrets, order and data steps collected first; every diff line explained; apply jobs played from the child pipeline, never waited on through the bridge; production stops at the merge request; verified through the feature, and read-only through the cluster when there is access; secrets written with `bao`, never read |
+| `twake-helm-chart` | Helm chart changes | Chart change first (default off, credentials in a Secret, checksum annotations, version always bumped since CI force-moves tags), `jsonPatches` only as a stopgap with its caveats, chart versions diffed before a bump |
 | `twake-bender-scripts` | Bender instance administration | Agent never calls the Bender API nor sees a token: writes curl scripts (app updates, source changes, context and instance flags) the user runs and pastes back |
 | `twake-figma-mockups` | Figma mockups | Library Twake instances only, colours and spacing bound to its variables, its text styles and icons, an audit before handing over |
 | `twake-decisions` | All projects | Only the decisions a person took go in `docs/decisions.md` (not a bug fix, nor what the diff already says), append-only, in the commit that applies them, with a category, who decided and the source; searched before asking or proposing |
@@ -165,6 +168,9 @@ twake-guidelines/
 │   └── twake-mobile-universal-links/SKILL.md
 │   └── twake-backward-compatibility/SKILL.md
 │   └── migrate-to-twake-mui/SKILL.md
+│   └── twake-release/SKILL.md
+│   └── twake-deploy/SKILL.md
+│   └── twake-helm-chart/SKILL.md
 │   └── twake-bender-scripts/SKILL.md
 │   └── twake-figma-mockups/SKILL.md
 │   └── twake-decisions/SKILL.md
