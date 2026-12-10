@@ -1,0 +1,10 @@
+version: 2
+rules:
+  - id: "PE3"
+    path: "references/secrets.md"
+    message: "*secrets.yaml*"
+    reason: "Names the SOPS-encrypted files some deploy repositories still hold, to tell the agent to check which store the CI reads; the skill forbids reading secret values."
+  - id: "PE3"
+    path: "SKILL.md"
+    message: "*kubeconfig*"
+    reason: "Read-only cluster checks for developers who already have a kubeconfig; the skill never asks for one and limits it to get, describe, logs and exec for a read."
