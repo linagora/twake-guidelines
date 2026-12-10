@@ -133,7 +133,7 @@ The PR body describes **only what the current diff changes**. Nothing else.
 - Take the context from the issue the PR answers, the diff, or what the user said. Never from memory or prior conversations, and never invent it.
 - Never quote or paraphrase text from other conversations, in any language.
 - If the *why* is not evident from the code or commit, state the *what* plainly.
-- When in doubt, keep the bullet literal to the diff.
+- When in doubt, keep the text literal to the diff.
 
 ## Examples
 
