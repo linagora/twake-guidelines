@@ -41,7 +41,7 @@ H=(-H "Authorization: Bearer ${BENDER_TOKEN:?}" -H "Accept: application/json" -H
 B=https://bender.cozycloud.cc
 for d in alice.example.org bob.example.org; do
   D="$d"
-  r=$(curl -s -X PUT "${H[@]}" -d '{"force":true}' "$B/instances/dev/$D/apps/drive?synchronous=true")
+  r=$(curl -s -X PUT "${H[@]}" -d '{}' "$B/instances/dev/$D/apps/drive?synchronous=true")
   echo "$d: $(echo "$r" | python3 -c 'import sys,json;j=json.load(sys.stdin);a=(j.get("data") or {}).get("attributes") or {};print(j.get("ok"),a.get("source"),a.get("version"),a.get("state"))' 2>/dev/null || echo "$r" | head -c 200)"
 done
 ```
