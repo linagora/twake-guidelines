@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/linagora/twake-guidelines/compare/v0.29.3...v0.30.0) (2026-12-10)
+
+
+### Features
+
+* **backward-compatibility:** keep changes working with what is live ([#115](https://github.com/linagora/twake-guidelines/issues/115)) ([10ec18a](https://github.com/linagora/twake-guidelines/commit/10ec18ac1147dde60395fff1546163c836060c44))
+
 ## [0.29.3](https://github.com/linagora/twake-guidelines/compare/v0.29.2...v0.29.3) (2026-12-08)
 
 
