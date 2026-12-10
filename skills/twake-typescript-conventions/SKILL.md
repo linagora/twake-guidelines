@@ -8,9 +8,6 @@ description: Use when writing, reviewing, or scaffolding TypeScript in Twake/Coz
 
 Delta over `twake-javascript-conventions`. Read that first. Rules here narrow or override it.
 
-JavaScript brings a grammar, a syntax, a parser and a runtime engine.<br />
-TypeScript brings tools to enhance and make somewhat safer that JS core base. Not using it is silently discarding those improvements, defeating all benefits!
-
 ---
 
 ## Explicit types
