@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/linagora/twake-guidelines/compare/v0.30.1...v0.31.0) (2026-12-11)
+
+
+### Features
+
+* **shared-libraries:** use the team's libraries for LDAP, RabbitMQ and Node backends ([#122](https://github.com/linagora/twake-guidelines/issues/122)) ([1fe3a0d](https://github.com/linagora/twake-guidelines/commit/1fe3a0dc0a74fc8821249d6bba2cb0a003a8fd2e))
+
 ## [0.30.1](https://github.com/linagora/twake-guidelines/compare/v0.30.0...v0.30.1) (2026-12-10)
 
 
