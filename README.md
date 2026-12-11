@@ -81,6 +81,7 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-mobile-login` | Mobile apps | Three-entry welcome screen, system in-app browser (never a WebView), app-specific redirect scheme, SSO discovery, Cozy Stack token through the cloudery or token exchange |
 | `twake-mobile-universal-links` | Mobile apps | Universal links / App Links on `links.twake.app`: shared `.well-known` files on the registry, Android intent filter, iOS associated domains, cloudery allowlist, server side deployed first |
 | `twake-backward-compatibility` | Changes another service or a deployment depends on | Works with what is live on every deployment today: dependencies count as missing without proof, missing ones sit behind an explicit switch (never inferred from a 404, especially across origins), contracts change additively then expand and contract, the PR states why it is not breaking and the deploy order |
+| `twake-shared-libraries` | Twake backends | LDAP only through ldap-rest (REST via `@linagora/ldap-rest-client`, or its lifecycle events), RabbitMQ only through `@linagora/rabbitmq-client`, server, logs and SSO tokens through twake-libs; a hand-rolled client is a blocking review finding |
 | `twake-bender-scripts` | Bender instance administration | Agent never calls the Bender API nor sees a token: writes curl scripts (app updates, source changes, context and instance flags) the user runs and pastes back |
 | `twake-figma-mockups` | Figma mockups | Library Twake instances only, colours and spacing bound to its variables, its text styles and icons, an audit before handing over |
 | `twake-decisions` | All projects | Only the decisions a person took go in `docs/decisions.md` (not a bug fix, nor what the diff already says), append-only, in the commit that applies them, with a category, who decided and the source; searched before asking or proposing |
@@ -164,6 +165,7 @@ twake-guidelines/
 │   └── twake-mobile-login/SKILL.md
 │   └── twake-mobile-universal-links/SKILL.md
 │   └── twake-backward-compatibility/SKILL.md
+│   └── twake-shared-libraries/SKILL.md
 │   └── migrate-to-twake-mui/SKILL.md
 │   └── twake-bender-scripts/SKILL.md
 │   └── twake-figma-mockups/SKILL.md
