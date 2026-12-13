@@ -5,27 +5,31 @@ description: Use when a decision is taken on a Twake/Cozy project, by a person o
 
 # Decisions log (Twake / Cozy)
 
-Every project keeps its decisions in a log, a `docs/decisions.md` versioned with the code (one or several, see below). A decision missing from the log does not exist: the next agent or developer will not know it and will ask again, or undo it.
+Every project keeps its decisions in a log, a `docs/decisions/` folder versioned with the code, one file per decision (one log or several, see below). A decision missing from the log does not exist: the next agent or developer will not know it and will ask again, or undo it.
+
+## Why one file per decision
+
+In a single file, every PR that records a decision appends to the same end of it, so any two such PRs conflict and each merge sends the others back to a rebase. With one file per decision, two PRs never edit the same file. Do not gather the files back into one, by hand or with a tool: the decisions not gathered yet would sit in a second place to search.
 
 ## Where the log lives
 
 Take the first case that matches the repository:
 
-- An app with a frontend and a backend (`apps/frontend`, `apps/backend`): one log per side, `apps/frontend/docs/decisions.md` and `apps/backend/docs/decisions.md`.
-- A single service, or an app whose backend is not in the repository, even split into workspaces or variants of the same app (`apps/private`, `apps/public`, `common`): one log at the root, `docs/decisions.md`.
-- A library monorepo, whose packages are published on their own (twake-ui, twake-libs, cozy-libs): one log per package, for example `packages/twake-mui/docs/decisions.md`.
-- A repository of several distinct apps, not variants of one app, and packages (twake-phone: `apps/gateway`, `apps/web`, `apps/workplace`, `packages/*`): one log per app and per package, for example `apps/gateway/docs/decisions.md`.
+- An app with a frontend and a backend (`apps/frontend`, `apps/backend`): one log per side, `apps/frontend/docs/decisions/` and `apps/backend/docs/decisions/`.
+- A single service, or an app whose backend is not in the repository, even split into workspaces or variants of the same app (`apps/private`, `apps/public`, `common`): one log at the root, `docs/decisions/`.
+- A library monorepo, whose packages are published on their own (twake-ui, twake-libs, cozy-libs): one log per package, for example `packages/twake-mui/docs/decisions/`.
+- A repository of several distinct apps, not variants of one app, and packages (twake-phone: `apps/gateway`, `apps/web`, `apps/workplace`, `packages/*`): one log per app and per package, for example `apps/gateway/docs/decisions/`.
 - twake-tools: not decided, ask Crash-- (CTO) before creating a log.
 
 The front and back app, the library monorepo and the repository of several apps are multi-log repositories, and each side, package or app that keeps a log is a part. In a multi-log repository:
 
-- Search the log of the part you change, and the logs of the other parts your change reaches. In the other logs, also find the entries whose Scope line names your part (for example `grep -n "twake-mui" packages/*/docs/decisions.md`): a decision that touches several parts is written only once.
+- Search the log of the part you change, and the logs of the other parts your change reaches. In the other logs, also find the entries whose Scope line names your part (for example `grep -rn "twake-mui" packages/*/docs/decisions/`): a decision that touches several parts is written only once.
 - Write a decision in the log of the part it touches. When it touches several, write it once, in the log of the main one, and name the others in its Scope line.
-- Keep the root free of `docs/decisions.md`. A part with no log gets its own (see below).
+- Keep the root free of `docs/decisions/`. A part with no log gets its own (see below).
 
 ## Before asking or proposing
 
-Search the log before you ask a question, propose a change, or reopen a choice. If a decision answers it, follow the decision and cite it. To challenge it, say which entry you challenge and why; a new decision then replaces it (see below).
+Search the log (for example `grep -ril <word> docs/decisions/`) before you ask a question, propose a change, or reopen a choice. If a decision answers it, follow the decision and cite it. To challenge it, say which entry you challenge and why; a new decision then replaces it (see below).
 
 ## What is a decision
 
@@ -53,9 +57,11 @@ When you hesitate, do not write the entry. Name in your report the choices you m
 
 Write the entry in the log in the same commit (or at least the same PR) as the change it explains. A decision taken with no code change (a question answered, a change refused) gets its own commit.
 
-Create the log if the project (in a multi-log repository, the part) has none, with a `# Decisions` title and one line saying it is append-only.
+Create the log if the project (in a multi-log repository, the part) has none: a `docs/decisions/README.md` with a `# Decisions` title and one line saying the log is append-only.
 
 ## Entry format
+
+Each entry is its own file in the log, named after its date and a few words of its title: `2026-11-20-trash-shows-undo.md`. The entry keeps its `##` title, so `cat docs/decisions/2*.md` reads the whole log, oldest first.
 
 ```markdown
 ## 2026-11-20, [UX] Moving a file to the trash shows Undo
@@ -85,24 +91,28 @@ Every entry has exactly one. When a decision spans two, take the one that domina
 
 ## Append only
 
-Add entries at the end of the log and leave past entries as they are, wrong ones included. When a decision changes, write a new entry whose Decision line starts with `Replaces the decision of YYYY-MM-DD, "<title>".` The old entry stays as history.
+Add each entry as a new file and leave past files as they are, wrong ones included. When a decision changes, write a new entry whose Decision line starts with `Replaces [the decision of YYYY-MM-DD, "<title>"](<its file>).` The old file stays as history.
+
+## Moving a `docs/decisions.md` log
+
+A project that still keeps its log in one `docs/decisions.md` file moves it in one commit: each entry to its own file, the header to `docs/decisions/README.md`, and the old file is deleted. A PR that adds entries to the old file moves them into files when it is rebased.
 
 ## AGENTS.md line
 
 A project with one log at its root has this line in its `AGENTS.md`:
 
 ```markdown
-- Decisions: `docs/decisions.md`, mandatory. Search it before asking a question or proposing a change; record every decision there, in the commit that applies it (skill `twake-decisions`).
+- Decisions: `docs/decisions/`, one file per decision, mandatory. Search it before asking a question or proposing a change; record every decision there, in the commit that applies it (skill `twake-decisions`).
 ```
 
-A multi-log repository names where its logs live (`apps/frontend/docs/decisions.md` and `apps/backend/docs/decisions.md`, or `packages/*/docs/decisions.md`, `apps/*/docs/decisions.md`) and has this line instead:
+A multi-log repository names where its logs live (`apps/frontend/docs/decisions/` and `apps/backend/docs/decisions/`, or `packages/*/docs/decisions/`, `apps/*/docs/decisions/`) and has this line instead:
 
 ```markdown
-- Decisions: each package or app keeps its own `docs/decisions.md` (`packages/*/docs/decisions.md`, `apps/*/docs/decisions.md`), mandatory, none at the repo root. Search the log of the package or app you change before asking a question or proposing a change; record every decision in the log of the package or app it touches (the main one when it touches several, the others in its Scope line), in the commit that applies it (skill `twake-decisions`).
+- Decisions: each package or app keeps its own `docs/decisions/` (`packages/*/docs/decisions/`, `apps/*/docs/decisions/`), one file per decision, mandatory, none at the repo root. Search the log of the package or app you change before asking a question or proposing a change; record every decision in the log of the package or app it touches (the main one when it touches several, the others in its Scope line), in the commit that applies it (skill `twake-decisions`).
 ```
 
 An app with a frontend and a backend writes it per side:
 
 ```markdown
-- Decisions: the frontend keeps its decisions in `apps/frontend/docs/decisions.md` and the backend in `apps/backend/docs/decisions.md`, mandatory, none at the repo root. Search the log of the side you change before asking a question or proposing a change; record every decision in the log of the side it touches (the main one when it touches both, the other in its Scope line), in the commit that applies it (skill `twake-decisions`).
+- Decisions: the frontend keeps its decisions in `apps/frontend/docs/decisions/` and the backend in `apps/backend/docs/decisions/`, one file per decision, mandatory, none at the repo root. Search the log of the side you change before asking a question or proposing a change; record every decision in the log of the side it touches (the main one when it touches both, the other in its Scope line), in the commit that applies it (skill `twake-decisions`).
 ```
