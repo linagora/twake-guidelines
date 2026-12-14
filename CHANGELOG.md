@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/linagora/twake-guidelines/compare/v0.31.0...v0.32.0) (2026-12-14)
+
+
+### Features
+
+* lessons on app integrations, rollouts and reviews ([#125](https://github.com/linagora/twake-guidelines/issues/125)) ([567a1b3](https://github.com/linagora/twake-guidelines/commit/567a1b327b0b7aa700efa8a840afa7ea47827ca3))
+
 ## [0.31.0](https://github.com/linagora/twake-guidelines/compare/v0.30.1...v0.31.0) (2026-12-11)
 
 
