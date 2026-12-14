@@ -1,0 +1,6 @@
+version: 2
+rules:
+  - id: "PE3"
+    path: "SKILL.md"
+    message: "*access tokens*"
+    reason: "The line says which library checks the SSO access tokens a backend receives. It reads no credential."

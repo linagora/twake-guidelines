@@ -15,6 +15,8 @@ List every other service the change reads from or writes to: routes, response fi
 
 A yes needs proof: a probe of the live endpoint, or the deploy repo of each deployment you can read. A deployment you cannot check answers no. Installs you cannot see, such as a customer's on-prem, get the minimum version of the dependency, written in the PR and the deploy notes of the change (step 3), so whoever upgrades knows what to upgrade with it.
 
+Live means the image a deployment runs contains the change: read the tag it runs and check the change is in that release. Setting a value the running image does not know (an env var, a new accepted value) breaks or does nothing there, so the value waits for the image.
+
 The step is done when every dependency has an answer and a minimum version.
 
 ## 2. Gate what is not live everywhere
@@ -29,6 +31,7 @@ Contracts change additively:
 
 - Writers add optional fields only. Readers (clients, RabbitMQ consumers) ignore the fields they do not know.
 - Removing or renaming follows expand then contract: add the new name, ship every reader of it, remove the old name in a later release.
+- A renamed env var: the service reads the old name when the new one is unset or empty, since charts often render every variable, empty ones included. The chart renders both names while older images run, and puts under the old name only values the older images accept.
 
 ### Browser calls to another origin
 
@@ -42,6 +45,8 @@ curl -i -X OPTIONS https://<service>/<route> \
 ```
 
 Charts often expose an allowlist of paths, so a new route needs a chart change too.
+
+A response written outside the framework (server-sent events, a hijacked reply, a raw stream) skips the headers the framework's hooks set, CORS among them. A cross-origin test covers each kind of response the service sends.
 
 A unit test that mocks `fetch` with `{ status: 404 }` proves nothing about this. Verify the call against a running stack before saying the change works.
 
