@@ -17,7 +17,7 @@ Export, async, naming, and other language-level rules follow `twake-javascript-c
 ## Performance
 
 - Use `React.memo` **only** for medium-to-large components that render frequently with identical props. Don't memo everything — it adds cost and complexity.
-- Prefer `useMemo` / `useCallback` only when profiling shows a need, or when passing stable references to memoized children.
+- Use `useMemo` / `useCallback` **only** when a stable reference matters: a value or callback passed to a `React.memo` child, listed in an effect or hook dependency array, or given as a context value. Never just to avoid recreating a function on each render.
 
 ## Event handlers
 
