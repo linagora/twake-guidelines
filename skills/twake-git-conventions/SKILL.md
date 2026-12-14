@@ -68,6 +68,7 @@ Rules:
 A commit must handle **exactly one subject**. Multiple concerns in a single commit make the change hard to review, hard to merge, and hard to revert.
 
 - **Each dependency upgrade = its own commit.** Never bundle multiple dep bumps.
+- **A library upgrade comes first in the PR**, before the commits that use it, and carries every change it forces (renamed exports, updated snapshots, adapted tests), so that it passes lint, tests and build on its own.
 - **Do not mix** refactor + feature + fix in one commit.
 - **Do not mix** unrelated files, even for small changes.
 - Prefer many small commits over one large commit.
