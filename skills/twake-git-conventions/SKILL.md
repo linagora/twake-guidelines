@@ -104,7 +104,7 @@ Every PR goes through the same mechanical steps:
 4. Publish the branch with `git push -u origin <branch>`.
 5. Open the PR with `gh pr create --title "..." --body "..."`.
 
-A PR merges once another person has approved it. A review asked for after the merge changes nothing: ask before, and wait for it.
+Whether a PR needs an approval is the repo's setting (branch protection), not this skill's. When you ask for a review, ask before merging and wait for it: a review asked for after the merge changes nothing.
 
 ### Title
 
