@@ -13,6 +13,8 @@ Twake apps do not know each other. An app talks to the platform, never to anothe
 
 This way Drive can be replaced by any app that declares the same intents and honours the same contracts.
 
+An app adds nothing to itself for one other app: no route, no OIDC audience, no CORS origin, no setting that exists for a single caller. Each one would come back for the next app. The other app goes through the doors every app uses: an intent, and a token it gets by exchange (`@linagora/twake-sdk` exchanges the SSO id token for a stack token, see below).
+
 ## Intents
 
 An intent is an `action` (`PICK`, `OPEN`, `CREATE`, `UPLOAD`...) on a `type` (a doctype such as `io.cozy.files`, or a MIME type). The caller asks for it. The handler declares it in its manifest and does the work in the caller's iframe. cozy-interapp names them *client* and *service*.
