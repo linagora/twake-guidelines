@@ -104,6 +104,8 @@ Every PR goes through the same mechanical steps:
 4. Publish the branch with `git push -u origin <branch>`.
 5. Open the PR with `gh pr create --title "..." --body "..."`.
 
+A PR merges once another person has approved it. A review asked for after the merge changes nothing: ask before, and wait for it.
+
 ### Title
 
 - **Under 70 characters.**
