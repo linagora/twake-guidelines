@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.33.0](https://github.com/linagora/twake-guidelines/compare/v0.32.0...v0.33.0) (2026-12-15)
+
+
+### Features
+
+* **git-conventions:** Place library upgrades first with their fixes ([a2794ea](https://github.com/linagora/twake-guidelines/commit/a2794ea1d01dc41979d6f3a17720e8353dac0176))
+* **git-conventions:** Type a package upgrade in an app as feat ([720fbc0](https://github.com/linagora/twake-guidelines/commit/720fbc084f11044866969dba28a686256e380145))
+* **javascript:** Export React components by default ([e682b62](https://github.com/linagora/twake-guidelines/commit/e682b623586577ccca0adf446e97fd749f2a4d27))
+* **react:** Memoize only when a stable reference matters ([73ac594](https://github.com/linagora/twake-guidelines/commit/73ac594c7fab7707223d24b557a71acc9743595c))
+* **testing:** Follow the test file pattern the repo's runner sets ([61cf2c1](https://github.com/linagora/twake-guidelines/commit/61cf2c1905c37eaa2d9fcdb7d1d4f8ef9ad850fb))
+* update skills with rules settled on twake-drive ([63dd853](https://github.com/linagora/twake-guidelines/commit/63dd8539a60c40ec10c2e0180a766fba6a1b030e))
+
 ## [0.32.0](https://github.com/linagora/twake-guidelines/compare/v0.31.0...v0.32.0) (2026-12-14)
 
 
