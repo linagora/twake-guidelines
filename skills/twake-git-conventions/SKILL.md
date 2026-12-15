@@ -26,13 +26,13 @@ BREAKING CHANGE: describe the break and migration path.
 
 | Type | When to use |
 |---|---|
-| `feat` | A new feature visible to users |
+| `feat` | A new feature visible to users, and every package upgrade in an app |
 | `fix` | A bug fix |
 | `docs` | Documentation only |
 | `style` | Formatting, whitespace, no logic change |
 | `refactor` | Restructuring without behavior change |
 | `test` | Adding or updating tests |
-| `chore` | Build, tooling, dependencies |
+| `chore` | Build and tooling, with no impact for the user |
 
 ### Rules
 
@@ -41,6 +41,8 @@ BREAKING CHANGE: describe the break and migration path.
 - **When a body is warranted, it explains WHY or HOW — never WHAT.** The code already shows what changed; a body that describes that is redundant. Only add a body to explain the reason the change is needed, or how you got from the symptom to this particular fix, when that reasoning is genuinely non-obvious from the diff.
 - **Do not invent motivation.** If you do not know *why* the change is happening and there is no non-obvious *how* to explain, omit the body rather than manufacturing a rationale or restating the diff.
 - **Wrap body at 72 chars per line**.
+- **Pick the type from the change's impact for the user**, not from the files it touches.
+- **A package upgrade in an app is always `feat`** (`feat: Upgrade cozy-ui from 148.0.0 to 148.0.1`), never `fix` or `chore(deps)`. Its effect for the user is unknown until you read everything the package changed between the two versions, so assume a feature change.
 - **Breaking changes** must include a `BREAKING CHANGE:` footer with migration guidance. See below for what counts as one in a published package.
 
 ## Breaking changes in published packages
@@ -66,6 +68,7 @@ Rules:
 A commit must handle **exactly one subject**. Multiple concerns in a single commit make the change hard to review, hard to merge, and hard to revert.
 
 - **Each dependency upgrade = its own commit.** Never bundle multiple dep bumps.
+- **A library upgrade comes first in the PR**, before the commits that use it, and carries every change it forces (renamed exports, updated snapshots, adapted tests), so that it passes lint, tests and build on its own.
 - **Do not mix** refactor + feature + fix in one commit.
 - **Do not mix** unrelated files, even for small changes.
 - Prefer many small commits over one large commit.
@@ -144,11 +147,12 @@ The PR body describes **only what the current diff changes**. Nothing else.
 ```
 ✅ feat(auth): Add passwordless magic-link login
 ✅ fix(calendar): Prevent duplicate events on timezone change
-✅ chore(deps): Upgrade react-query from 4.2 to 4.3
+✅ feat: Upgrade cozy-ui from 148.0.0 to 148.0.1
 
 ❌ Updated stuff
 ❌ fix: bug
 ❌ feat: add login and fix navbar and update deps
+❌ chore(deps): Upgrade cozy-ui from 148.0.0 to 148.0.1   (an app upgrade is feat)
 ```
 
 ### PR title
@@ -156,7 +160,7 @@ The PR body describes **only what the current diff changes**. Nothing else.
 ```
 ✅ feat: add passwordless magic-link login
 ✅ fix(calendar): prevent duplicate events on timezone change
-✅ chore: upgrade react-query to 4.3
+✅ feat: upgrade cozy-ui to 148.0.1
 
 ❌ Feature: Add Passwordless Magic-Link Login to the Auth Flow   (too long, wrong case)
 ❌ WIP: stuff                                                    (vague)

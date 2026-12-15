@@ -12,12 +12,12 @@ Apply these rules whenever you are writing or modifying React code in a Twake or
 - **Use functional components only** for any new code. Do not write class components.
 - **One component per file** when the component is non-trivial.
 
-Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including named exports for helpers and hooks. The export style of components (named or `export default`) follows the repo's own rule.
+Export, async, naming, and other language-level rules follow `twake-javascript-conventions` (and `twake-typescript-conventions` for `.tsx`) — including named exports for helpers and hooks. Components use `export default` and are imported without braces; a styled sub-part gets its own default-exported file.
 
 ## Performance
 
 - Use `React.memo` **only** for medium-to-large components that render frequently with identical props. Don't memo everything — it adds cost and complexity.
-- Prefer `useMemo` / `useCallback` only when profiling shows a need, or when passing stable references to memoized children.
+- Use `useMemo` / `useCallback` **only** when a stable reference matters: a value or callback passed to a `React.memo` child, listed in an effect or hook dependency array, or given as a context value. Never just to avoid recreating a function on each render.
 
 ## Event handlers
 
@@ -72,7 +72,7 @@ Same rule as the UI library section: if `cozy-ui` / `twake-mui` does not expose 
 
 ## Testing
 
-See the dedicated `twake-frontend-testing` skill for testing rules (testing-library, `data-testid`, `queryBy` patterns, colocated `*.spec.jsx` files, no snapshots).
+See the dedicated `twake-frontend-testing` skill for testing rules (testing-library, `data-testid`, `queryBy` patterns, the repo's test file pattern, else colocated `*.spec.jsx` files, no snapshots).
 
 ## Dependency rules for libraries
 

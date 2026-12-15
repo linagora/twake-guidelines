@@ -1,6 +1,6 @@
 ---
 name: twake-frontend-testing
-description: Use when writing, reviewing, or refactoring frontend tests in Twake/Cozy React projects. Enforces @testing-library/react (never Enzyme or TestCafe), data-testid attributes, queryBy + toBeInTheDocument()/toBe(null) patterns, colocated *.spec files (no __tests__ folders), and bans snapshot tests.
+description: Use when writing, reviewing, or refactoring frontend tests in Twake/Cozy React projects. Enforces @testing-library/react (never Enzyme or TestCafe), data-testid attributes, queryBy + toBeInTheDocument()/toBe(null) patterns, colocated *.spec files (no __tests__ folders) unless the repo's test runner config sets another pattern, and bans snapshot tests.
 ---
 
 # Frontend Testing (Twake / Cozy)
@@ -57,7 +57,9 @@ expect(screen.getByTestId('submit-btn')).toBeDefined()
 
 The `.toBeDefined()` pattern is a false positive: `getByX` throws on absence, so the matcher never actually runs the absent-case assertion.
 
-## File layout — colocate, don't segregate
+## File layout — follow the repo, else colocate
+
+When the repo's test runner config sets a test file pattern or location (`include` in a vitest config, `testMatch` in a jest config), follow it: twake-ui's vitest configs take `*.test.*` files, and its browser tests live in `test/browser/`. The rules below apply when the repo sets none.
 
 Test files live **next to** the source file, not in a separate `__tests__` folder.
 
@@ -71,7 +73,7 @@ components/
     UserCard.jsx
 ```
 
-Naming: `<SourceFile>.spec.<ext>` (e.g. `UserCard.spec.jsx`, `formatAmount.spec.js`).
+Default naming: `<SourceFile>.spec.<ext>` (e.g. `UserCard.spec.jsx`, `formatAmount.spec.js`).
 
 ## What to test
 

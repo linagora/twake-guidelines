@@ -34,7 +34,7 @@ Third-party packages without `@types` are the only accepted exception. Annotate 
 
 ## Exports
 
-Named exports — inherited from `twake-javascript-conventions`, and it covers **types** too. Export every type, interface, and non-component value by name; never `export default` them. React components follow the repo's own export rule. A named type keeps "find references" and auto-import working across consumers (see the explicit-types rule above — invisible contracts break silently).
+Named exports — inherited from `twake-javascript-conventions`, and it covers **types** too. Export every type, interface, and non-component value by name; never `export default` them. React components use `export default`, as `twake-javascript-conventions` sets. A named type keeps "find references" and auto-import working across consumers (see the explicit-types rule above — invisible contracts break silently).
 
 ```ts
 // ✅
