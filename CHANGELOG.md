@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.34.0](https://github.com/linagora/twake-guidelines/compare/v0.33.0...v0.34.0) (2026-12-16)
+
+
+### Features
+
+* **git:** Require before and after screenshots on UI pull requests ([ca487a4](https://github.com/linagora/twake-guidelines/commit/ca487a49e7620b20bbe883c3bec1f1c08660c996))
+* **skills:** add release, deploy and helm chart skills ([268c2e2](https://github.com/linagora/twake-guidelines/commit/268c2e28b14235b2949125886b5350f723749d8f))
+
 ## [0.33.0](https://github.com/linagora/twake-guidelines/compare/v0.32.0...v0.33.0) (2026-12-15)
 
 
