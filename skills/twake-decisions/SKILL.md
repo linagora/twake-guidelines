@@ -95,7 +95,7 @@ Add each entry as a new file and leave past files as they are, wrong ones includ
 
 ## An older `docs/decisions.md` log
 
-A project whose log started as one `docs/decisions.md` file keeps that file as it is: its entries stay there, and new entries go to `docs/decisions/` (created with its README on the first one). Search both, never add to the old file, and when a new entry replaces one of its entries, link to `../decisions.md`. A PR that added entries to the old file moves them into files when it is rebased.
+A project whose log started as one `docs/decisions.md` file keeps its entries there, and new entries go to `docs/decisions/` (created with its README on the first one). The commit that switches the project changes its AGENTS.md line (see below) and adds one line under the old file's title: ``Closed: new decisions go in `docs/decisions/`, one file each.`` Search both, never add an entry to the old file, and when a new entry replaces one of its entries, link to `../decisions.md`. A PR that added entries to the old file moves them into files when it is rebased.
 
 ## AGENTS.md line
 
