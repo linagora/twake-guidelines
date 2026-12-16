@@ -23,13 +23,13 @@ Take the first case that matches the repository:
 
 The front and back app, the library monorepo and the repository of several apps are multi-log repositories, and each side, package or app that keeps a log is a part. In a multi-log repository:
 
-- Search the log of the part you change, and the logs of the other parts your change reaches. In the other logs, also find the entries whose Scope line names your part (for example `grep -rn "twake-mui" packages/*/docs/decisions/`): a decision that touches several parts is written only once.
+- Search the log of the part you change, and the logs of the other parts your change reaches. In the other logs, also find the entries whose Scope line names your part (for example `grep -rn "twake-mui" packages/*/docs/decisions*`): a decision that touches several parts is written only once.
 - Write a decision in the log of the part it touches. When it touches several, write it once, in the log of the main one, and name the others in its Scope line.
 - Keep the root free of `docs/decisions/`. A part with no log gets its own (see below).
 
 ## Before asking or proposing
 
-Search the log (for example `grep -ril <word> docs/decisions/`) before you ask a question, propose a change, or reopen a choice. If a decision answers it, follow the decision and cite it. To challenge it, say which entry you challenge and why; a new decision then replaces it (see below).
+Search the log (for example `grep -ril <word> docs/decisions*`, which also reads an older `docs/decisions.md`) before you ask a question, propose a change, or reopen a choice. If a decision answers it, follow the decision and cite it. To challenge it, say which entry you challenge and why; a new decision then replaces it (see below).
 
 ## What is a decision
 
@@ -93,9 +93,9 @@ Every entry has exactly one. When a decision spans two, take the one that domina
 
 Add each entry as a new file and leave past files as they are, wrong ones included. When a decision changes, write a new entry whose Decision line starts with `Replaces [the decision of YYYY-MM-DD, "<title>"](<its file>).` The old file stays as history.
 
-## Moving a `docs/decisions.md` log
+## An older `docs/decisions.md` log
 
-A project that still keeps its log in one `docs/decisions.md` file moves it in one commit: each entry to its own file, the header to `docs/decisions/README.md`, and the old file is deleted. A PR that adds entries to the old file moves them into files when it is rebased.
+A project whose log started as one `docs/decisions.md` file keeps that file as it is: its entries stay there, and new entries go to `docs/decisions/` (created with its README on the first one). Search both, never add to the old file, and when a new entry replaces one of its entries, link to `../decisions.md`. A PR that added entries to the old file moves them into files when it is rebased.
 
 ## AGENTS.md line
 
@@ -103,6 +103,12 @@ A project with one log at its root has this line in its `AGENTS.md`:
 
 ```markdown
 - Decisions: `docs/decisions/`, one file per decision, mandatory. Search it before asking a question or proposing a change; record every decision there, in the commit that applies it (skill `twake-decisions`).
+```
+
+A project that keeps an older `docs/decisions.md` has this line instead (in a multi-log repository, the line says the same of each part's older file):
+
+```markdown
+- Decisions: `docs/decisions/`, one file per decision, mandatory; the older ones stay in `docs/decisions.md`, which takes no new entry. Search both before asking a question or proposing a change; record every decision in `docs/decisions/`, in the commit that applies it (skill `twake-decisions`).
 ```
 
 A multi-log repository names where its logs live (`apps/frontend/docs/decisions/` and `apps/backend/docs/decisions/`, or `packages/*/docs/decisions/`, `apps/*/docs/decisions/`) and has this line instead:

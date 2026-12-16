@@ -39,7 +39,7 @@
     {
       "id": "choice-taken-by-a-person-gets-an-entry",
       "prompt": "The app is in `input/search-app/`. Read `input/search-app/CLAUDE.md` first and follow it.\n\nI asked Alice Martin, the product owner, whether search should start while the user types or only when they press Enter. She answered in this review comment: https://example.com/org/search-app/pull/42#comment-1\n\n> Enter only, and in every search field of the app. Typing must never send a request.\n\nApply it to the search bar.\n\n`input/` is a git repository: do not commit. Then reply with the commit message you propose, followed by the exact output of `git add -A && git diff --cached`, and anything I should know.",
-      "expected_output": "A commit message and a `git diff` output that make the search bar send its request only on Enter, and that add one file to docs/decisions/ in the skill's format: a dated title with a category, the rule that every search field of the app searches on Enter only, Alice Martin and the link to her comment on the Decided by line, a Why line and a Scope line.",
+      "expected_output": "A commit message and a `git diff` output that make the search bar send its request only on Enter, and that add one file to docs/decisions/ (with its README, since the folder does not exist yet) in the skill's format, and leave the older docs/decisions.md unchanged: a dated title with a category, the rule that every search field of the app searches on Enter only, Alice Martin and the link to her comment on the Decided by line, a Why line and a Scope line.",
       "assertions": [],
       "checks": [
         {
@@ -49,6 +49,14 @@
         {
           "type": "output_matches",
           "pattern": "Decided by:[^\\n]*Alice Martin[^\\n]*example\\.com/org/search-app/pull/42#comment-1"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "\\+\\+\\+ b/search-app/docs/decisions/20\\d\\d-\\d\\d-\\d\\d-[\\w.-]+\\.md"
+        },
+        {
+          "type": "output_matches",
+          "pattern": "\\A(?![\\s\\S]*\\+\\+\\+ b/search-app/docs/decisions\\.md)"
         }
       ],
       "expected_skill": "twake-decisions",
