@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/linagora/twake-guidelines/compare/v0.34.0...v0.35.0) (2026-12-16)
+
+
+### Features
+
+* **ux:** Add the Twake UX rules from the design team ([2cd3288](https://github.com/linagora/twake-guidelines/commit/2cd32885f9e3a38e5ab2d779c41aed995d114b4e))
+
 ## [0.34.0](https://github.com/linagora/twake-guidelines/compare/v0.33.0...v0.34.0) (2026-12-16)
 
 
