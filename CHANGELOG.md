@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.36.0](https://github.com/linagora/twake-guidelines/compare/v0.35.0...v0.36.0) (2026-12-16)
+
+
+### Features
+
+* add twake drive release skill ([832b20f](https://github.com/linagora/twake-guidelines/commit/832b20fd3145438bcd2e7220726cc0cf6b2b94ee))
+* **twake-app-release:** Run cozy-app-release with its flags ([074ecb3](https://github.com/linagora/twake-guidelines/commit/074ecb3e46efea586b0eb783f0aa1011f8c2ab6a))
+* **twake-app-release:** Simplify publication approval prompts ([a22a5b3](https://github.com/linagora/twake-guidelines/commit/a22a5b38872d58239fc3d3bd2e3766e3e4cba95f))
+* **twake-app-release:** Support Cozy web app releases ([fc61893](https://github.com/linagora/twake-guidelines/commit/fc61893aa742187495479af6a3cb38e0ccb15dc2))
+* **twake-drive-release:** Use cozy-app-release for publishing ([1fbced9](https://github.com/linagora/twake-guidelines/commit/1fbced9e8d72fd0471662e27a917d72538972ef3))
+
 ## [0.35.0](https://github.com/linagora/twake-guidelines/compare/v0.34.0...v0.35.0) (2026-12-16)
 
 
