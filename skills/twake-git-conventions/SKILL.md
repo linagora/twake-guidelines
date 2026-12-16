@@ -1,6 +1,6 @@
 ---
 name: twake-git-conventions
-description: Use when writing commit messages, creating branches, or opening pull requests on Linagora/Twake/Cozy projects. Enforces Conventional Commits, one subject per commit (atomic commits), a structured PR workflow (branch, commit, push, gh pr create), lowercase PR titles under 70 chars, and Context / Approach / Technical points PR bodies with no invented motivation and no em dashes.
+description: Use when writing commit messages, creating branches, or opening pull requests on Linagora/Twake/Cozy projects. Enforces Conventional Commits, one subject per commit (atomic commits), a structured PR workflow (branch, commit, push, gh pr create), lowercase PR titles under 70 chars, and Context / Approach / Technical points PR bodies, before and after screenshots on PRs that change the UI, no invented motivation and no em dashes.
 ---
 
 # Git Conventions (Twake / Linagora)
@@ -117,7 +117,7 @@ Whether a PR needs an approval is the repo's setting (branch protection), not th
 
 ### Body
 
-Three short parts, in this order, all succinct. Write like a human, never a per-commit walkthrough.
+Three short parts, in this order, all succinct, plus `## Screenshots` when the PR changes the UI. Write like a human, never a per-commit walkthrough.
 
 1. `## Context`: one or two sentences on why the PR exists (what the user wants, what happens today instead).
 2. `## Approach`: how the PR answers that problem, just as briefly.
@@ -130,6 +130,16 @@ Three short parts, in this order, all succinct. Write like a human, never a per-
 - Walls of text or implementation details.
 - References to stakeholders, reviewers, or decisions not visible in the diff (no "as discussed", "per CTO review", "requested by team").
 - Invented motivation.
+
+### Screenshots
+
+A PR that changes what the user sees (a component, a style, a layout, displayed text) carries before and after screenshots, so the reviewer sees the change without running the branch. A PR with no visible change needs none.
+
+- Put them in a `## Screenshots` section, last in the body, with one "Before" and one "After" image per screen.
+- Same screens, same window size and same data in both. Add the desktop and mobile widths the PR touches.
+- Use fictional data only (for example Alice Martin, `alice@example.com`), never real people or customers. Look at each image before posting it.
+- Attach them with `gh` (2.99.0 or later): `gh pr create --attach ./before.png --attach ./after.png`, or `gh pr edit <number> --attach ./after.png` on an existing PR. Write `![Before](./before.png)` in the `## Screenshots` section and `gh` swaps the local path for the uploaded image; add alt text after `#`, as in `--attach './before.png#Login, before'`. Without a reference in the body, the files are appended to it.
+- Without `gh` 2.99.0, drag or paste the image into the PR description on GitHub. Do not commit the images to the repo.
 
 ### Scope (strict)
 

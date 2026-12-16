@@ -74,6 +74,10 @@ Same rule as the UI library section: if `cozy-ui` / `twake-mui` does not expose 
 
 See the dedicated `twake-frontend-testing` skill for testing rules (testing-library, `data-testid`, `queryBy` patterns, the repo's test file pattern, else colocated `*.spec.jsx` files, no snapshots).
 
+## Pull requests
+
+A PR that changes what the user sees carries before and after screenshots, see `twake-git-conventions`.
+
 ## Dependency rules for libraries
 
 If you are working inside a shared library (not an app):
