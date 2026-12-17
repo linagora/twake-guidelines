@@ -1,6 +1,6 @@
 ---
 name: twake-create-app
-description: Use when creating or bootstrapping a new Twake/Cozy web app to publish on the Cozy registry — whether the app uses the cozy-stack as its backend or wraps a service that has its own backend (a "coquille"). Triggers on scaffolding a new cozy app, deciding between a cozy-client app and an external-service wrapper, wiring Sentry on errors.cozycloud.cc, and setting up registry publish CI (cozy-app-publish, REGISTRY_TOKEN, channels).
+description: Use when creating or bootstrapping a new Twake/Cozy web app to publish on the Cozy registry — whether the app uses the cozy-stack as its backend or wraps a service that has its own backend (a "coquille"). Triggers on scaffolding a new cozy app, deciding between a cozy-client app and an external-service wrapper, wiring Sentry on sentry.linagora.com, and setting up registry publish CI (cozy-app-publish, REGISTRY_TOKEN, channels).
 ---
 
 # Create a new Twake / Cozy web app
@@ -54,18 +54,33 @@ manifest:
   `id_playstore`, `id_appstore`).
 - The Twake wrappers use `editor: "Cozy"` + `name_prefix: "Twake"`, not `editor: "Twake"`.
 
-## 4. Sentry (mandatory) — errors.cozycloud.cc
+## 4. Sentry (mandatory) — sentry.linagora.com
 
-Every published app reports to the self-hosted Sentry. Match what real apps do
-(e.g. cozy-drive), no more:
+Every published app reports to `sentry.linagora.com`, organization `linagora`, one
+project per app (e.g. `twake-mail`, `twake-chat`):
 
-- Create a **new project** on `errors.cozycloud.cc` → get **its own DSN** (one project
-  per app; do not reuse another app's DSN).
-- Add `@sentry/react` and `src/lib/sentry.js` with `Sentry.init({ dsn, release:
-  appMetadata.version, environment, integrations, tracesSampleRate, ignoreErrors })`.
-  The **DSN is hard-coded in the source** (not env-injected), like every existing app.
-- **No source-map upload / sentry-cli / SENTRY_AUTH_TOKEN** — no cozy app does this.
-  `release` from the app version is the whole release story.
+- Create a **new project** there → get **its own DSN** (do not reuse another app's DSN).
+  Turn on "Prevent storing of IP addresses" and the server-side data scrubbing.
+- Add `@linagora/twake-feedback` and `@sentry/react`. Create the integration with
+  `makeFeedbackIntegration()` and call `Sentry.init({ dsn, release: appMetadata.version,
+  environment, integrations: [feedback] })`. `release` is the app version, `environment`
+  the deployment (`production`, `staging`...). The DSN is public by design and may be
+  hard-coded or injected at runtime, as the app prefers.
+- Source maps: add `pluginSentrySourceMaps({ release })` from
+  `@linagora/twake-feedback/rsbuild` (v2.1.0+, with `@sentry/bundler-plugins` as a dev
+  dependency). `release` must be the one given to `Sentry.init`. The plugin uploads the
+  maps as "hidden" ones, then deletes them from the output. Without the four variables
+  below the build still passes, with a warning, and no map is made.
+- In CI, give the build the repository **variables** `SENTRY_URL`, `SENTRY_ORG`,
+  `SENTRY_PROJECT` and the **secret** `SENTRY_AUTH_TOKEN`: an organization token with scope
+  `org:ci`, kept in the GitHub secrets only, never in the repo or on a disk.
+- **A release is a tag**, built by CI from that tag, which uploads its maps. Never build
+  or publish a release by hand: a build made elsewhere has no source maps in Sentry.
+- Personal data: no default PII (`dataCollection.userInfo: false` in `@sentry/react` v11), no cookies, headers, request
+  bodies or query strings. Scrub URLs, breadcrumbs and messages in `beforeSend` /
+  `beforeBreadcrumb`: no address, name, subject or file name; the user is a pseudonym,
+  never an email. A feedback does not go through `beforeSend`: scrub it separately, and
+  keep the message the user typed.
 
 > The current Twake coquilles (`cozy-twakechat` …) ship **without** Sentry. That is a
 > gap to close on a new app, **not** a pattern to copy.
