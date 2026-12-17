@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.37.0](https://github.com/linagora/twake-guidelines/compare/v0.36.0...v0.37.0) (2026-12-17)
+
+
+### Features
+
+* **git-conventions:** post screenshots of visible changes only ([6d98af5](https://github.com/linagora/twake-guidelines/commit/6d98af55e86e1658be8d1f5c66ac6670f48eacac))
+* **git-conventions:** Post screenshots of visible changes only ([587de40](https://github.com/linagora/twake-guidelines/commit/587de40cd749826d0a4930d1c4581d03ce87fcfe))
+
 ## [0.36.0](https://github.com/linagora/twake-guidelines/compare/v0.35.0...v0.36.0) (2026-12-16)
 
 
