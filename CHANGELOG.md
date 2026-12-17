@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.38.0](https://github.com/linagora/twake-guidelines/compare/v0.37.0...v0.38.0) (2026-12-17)
+
+
+### Features
+
+* **decisions:** Close an older docs/decisions.md with one line ([acf72b0](https://github.com/linagora/twake-guidelines/commit/acf72b0edc189941da64aa477899fc2cb5cea72c))
+* **decisions:** Keep an older docs/decisions.md as it is ([ed9b94a](https://github.com/linagora/twake-guidelines/commit/ed9b94ab3db6c7d5c6d7e91c3a90272e91c74e41))
+* **decisions:** Keep one file per decision in docs/decisions ([c5e23ae](https://github.com/linagora/twake-guidelines/commit/c5e23ae494f0694f6b9bcd0af8b447ac0c426cec))
+
 ## [0.37.0](https://github.com/linagora/twake-guidelines/compare/v0.36.0...v0.37.0) (2026-12-17)
 
 
