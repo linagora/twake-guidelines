@@ -76,7 +76,7 @@ See the dedicated `twake-frontend-testing` skill for testing rules (testing-libr
 
 ## Pull requests
 
-A PR that changes what the user sees carries before and after screenshots, see `twake-git-conventions`.
+A PR that changes what the user sees carries screenshots of what changes, see `twake-git-conventions`.
 
 ## Dependency rules for libraries
 

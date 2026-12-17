@@ -1,6 +1,6 @@
 ---
 name: twake-git-conventions
-description: Use when writing commit messages, creating branches, or opening pull requests on Linagora/Twake/Cozy projects. Enforces Conventional Commits, one subject per commit (atomic commits), a structured PR workflow (branch, commit, push, gh pr create), lowercase PR titles under 70 chars, and Context / Approach / Technical points PR bodies, before and after screenshots on PRs that change the UI, no invented motivation and no em dashes.
+description: Use when writing commit messages, creating branches, or opening pull requests on Linagora/Twake/Cozy projects. Enforces Conventional Commits, one subject per commit (atomic commits), a structured PR workflow (branch, commit, push, gh pr create), lowercase PR titles under 70 chars, and Context / Approach / Technical points PR bodies, screenshots of the visible changes only, no invented motivation and no em dashes.
 ---
 
 # Git Conventions (Twake / Linagora)
@@ -117,7 +117,7 @@ Whether a PR needs an approval is the repo's setting (branch protection), not th
 
 ### Body
 
-Three short parts, in this order, all succinct, plus `## Screenshots` when the PR changes the UI. Write like a human, never a per-commit walkthrough.
+Three short parts, in this order, all succinct, plus `## Screenshots` when the PR changes what the user sees. Write like a human, never a per-commit walkthrough.
 
 1. `## Context`: one or two sentences on why the PR exists (what the user wants, what happens today instead).
 2. `## Approach`: how the PR answers that problem, just as briefly.
@@ -133,12 +133,28 @@ Three short parts, in this order, all succinct, plus `## Screenshots` when the P
 
 ### Screenshots
 
-A PR that changes what the user sees (a component, a style, a layout, displayed text) carries before and after screenshots, so the reviewer sees the change without running the branch. A PR with no visible change needs none.
+Screenshots show what the PR changes on screen (a component, a style, a layout, displayed text), so the reviewer sees it without running the branch. A screen that looks the same before and after adds nothing: compare the screens the PR touches first, then post only the ones that differ.
 
-- Put them in a `## Screenshots` section, last in the body, with one "Before" and one "After" image per screen.
-- Same screens, same window size and same data in both. Add the desktop and mobile widths the PR touches.
+| The PR | Screenshots |
+|---|---|
+| A refactor, or a fix with no visible effect | None. The body says the render is unchanged. |
+| A refactor or a fix that changes a screen anyway | "Before" and "After" of that screen, and a line in `## Technical points` saying the difference is intended, and why. |
+| A fix with a visible effect | "Before" and "After" of each screen it changes. |
+| A feature | What it adds: "After" only for a screen that did not exist. |
+
+- Put them in a `## Screenshots` section, last in the body: one image per changed screen, "Before" on the left and "After" on the right, split by a grey vertical bar, each titled at the bottom, centred under its half. A new screen gets its "After" alone. GitHub opens an image at full size on click.
+- Same screens, same window size and same data in both, so both halves have the same height. Add the desktop and mobile widths the PR touches.
+- Seed the same documents for both runs, with fixed names: a timestamp or a random suffix in a name makes the two sides differ.
+- Build each pair with ImageMagick (`magick` in version 7, `convert` in version 6). Before taking the screenshots, run `command -v magick || command -v convert`. When it prints nothing, stop and ask the user to install ImageMagick (`brew install imagemagick` on macOS, `sudo apt install imagemagick` on Debian or Ubuntu), then go on once it is installed:
+
+  ```bash
+  magick \( before.png -background white -gravity south -splice 0x88 -pointsize 48 -annotate +0+20 'Before' \) \
+    \( -size 8x1 xc:'#9e9e9e' \) \
+    \( after.png -background white -gravity south -splice 0x88 -pointsize 48 -annotate +0+20 'After' \) \
+    -background '#9e9e9e' +append favorites-list.png
+  ```
 - Use fictional data only (for example Alice Martin, `alice@example.com`), never real people or customers. Look at each image before posting it.
-- Attach them with `gh` (2.99.0 or later): `gh pr create --attach ./before.png --attach ./after.png`, or `gh pr edit <number> --attach ./after.png` on an existing PR. Write `![Before](./before.png)` in the `## Screenshots` section and `gh` swaps the local path for the uploaded image; add alt text after `#`, as in `--attach './before.png#Login, before'`. Without a reference in the body, the files are appended to it.
+- Attach them with `gh` (2.99.0 or later): `gh pr create --attach ./favorites-list.png`, or `gh pr edit <number> --attach ./favorites-list.png` on an existing PR. Write `![Favorites, list view](./favorites-list.png)` in the `## Screenshots` section and `gh` swaps the local path for the uploaded image; add alt text after `#`, as in `--attach './favorites-list.png#Favorites, list view'`. Without a reference in the body, the files are appended to it.
 - Without `gh` 2.99.0, drag or paste the image into the PR description on GitHub. Do not commit the images to the repo.
 
 ### Scope (strict)
