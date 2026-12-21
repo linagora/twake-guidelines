@@ -1,6 +1,6 @@
 ---
 name: twake-git-conventions
-description: Use when writing commit messages, creating branches, or opening pull requests on Linagora/Twake/Cozy projects. Enforces Conventional Commits, one subject per commit (atomic commits), a structured PR workflow (branch, commit, push, gh pr create), lowercase PR titles under 70 chars, and Context / Approach / Technical points PR bodies, screenshots of the visible changes only, no invented motivation and no em dashes.
+description: Use when writing commit messages, creating branches, or opening pull requests on Linagora/Twake/Cozy projects. Enforces Conventional Commits, one subject per commit (atomic commits), a structured PR workflow (branch, commit, push, gh pr create), lowercase PR titles under 70 chars, and PR bodies that open with a one-sentence TLDR above Context / Approach / Technical points, screenshots of the visible changes only, no invented motivation and no em dashes.
 ---
 
 # Git Conventions (Twake / Linagora)
@@ -117,7 +117,9 @@ Whether a PR needs an approval is the repo's setting (branch protection), not th
 
 ### Body
 
-Three short parts, in this order, all succinct, plus `## Screenshots` when the PR changes what the user sees. Write like a human, never a per-commit walkthrough.
+The first line is a TLDR for a person who will read nothing else: `**TLDR:**` then one sentence, in plain words, that sums up the most important points of the three parts below (why the PR exists, how it answers that, the limit or open point worth knowing), with no heading above it and nothing before it.
+
+Then three short parts, in this order, all succinct, plus `## Screenshots` when the PR changes what the user sees. Write like a human, never a per-commit walkthrough.
 
 1. `## Context`: one or two sentences on why the PR exists (what the user wants, what happens today instead).
 2. `## Approach`: how the PR answers that problem, just as briefly.
@@ -195,6 +197,8 @@ The PR body describes **only what the current diff changes**. Nothing else.
 ### PR body (good example)
 
 ```
+**TLDR:** Users who forgot their password can sign in with a one-time link sent by mail, valid 15 minutes and off by default.
+
 ## Context
 
 Users who forgot their password can only reset it by mail, then sign in again.
@@ -223,4 +227,4 @@ Sign in with a one-time link sent by mail, behind the `magicLink` flag (off by d
 - [ ] Logout works
 ```
 
-Problems with the bad example: invented stakeholder motivation, a bullet list instead of Context / Approach, multiple concerns in one PR, a test plan section, a checklist.
+Problems with the bad example: no TLDR line, invented stakeholder motivation, a bullet list instead of Context / Approach, multiple concerns in one PR, a test plan section, a checklist.
