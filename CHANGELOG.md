@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.39.0](https://github.com/linagora/twake-guidelines/compare/v0.38.0...v0.39.0) (2026-12-22)
+
+
+### Features
+
+* **javascript-naming:** follow the repo's linter for the import order ([380976c](https://github.com/linagora/twake-guidelines/commit/380976c766e3b3a471a76c2e2f1a2bcfb632b963))
+* **javascript-naming:** Follow the repo's linter for the import order ([ada4660](https://github.com/linagora/twake-guidelines/commit/ada4660ab4cc3fa4441ccd33957aa035c488369c))
+
 ## [0.38.0](https://github.com/linagora/twake-guidelines/compare/v0.37.0...v0.38.0) (2026-12-17)
 
 
