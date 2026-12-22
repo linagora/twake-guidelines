@@ -67,4 +67,4 @@ import { formatAmount } from './utils'
 import styles from './Invoice.styl'
 ```
 
-Within each group, order is free (usually alphabetical, or grouped by feature).
+Within each group, order is free (usually alphabetical, or grouped by feature). When the repo's linter orders the imports (`import/order` with `alphabetize`), follow it.
