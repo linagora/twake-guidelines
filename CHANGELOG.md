@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.40.0](https://github.com/linagora/twake-guidelines/compare/v0.39.0...v0.40.0) (2026-12-24)
+
+
+### Features
+
+* **git-conventions:** open the pr body with a one-sentence tldr ([#139](https://github.com/linagora/twake-guidelines/issues/139)) ([d6bc0ed](https://github.com/linagora/twake-guidelines/commit/d6bc0ed41b107e412cca027a305ef38ad8938460))
+* **skills:** add twake-before-coding and the three sizes rule ([#138](https://github.com/linagora/twake-guidelines/issues/138)) ([3da67ad](https://github.com/linagora/twake-guidelines/commit/3da67ad20ebe1db61ff507e04c4b0edbf155f84e))
+
 ## [0.39.0](https://github.com/linagora/twake-guidelines/compare/v0.38.0...v0.39.0) (2026-12-22)
 
 
