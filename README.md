@@ -91,6 +91,7 @@ Without the plugin, point `instructions` at the specific files you want:
 | `twake-before-coding` | Tasks for someone outside the Twake dev team | Before any code: bug fix or small feature goes to code, a cross-app feature through intents follows `twake-app-integrations`, any other cross-app feature starts with an ADR on linagora/twake-adr |
 | `twake-ux` | UI of every Twake app | UX rules: every feature at phone, tablet and desktop sizes; destructive actions in the theme's red, last in menus, Undo snackbar or confirmation dialog; contrast theme as a platform setting; open questions for the designer |
 | `twake-app-release` | Cozy/Twake web app releases (Drive, Home, Notes) | Validate and prepare grouped release notes, then publish betas and stable releases with cozy-app-release and monitor GitHub Actions |
+| `twake-chat-b2b-b2c` | Twake Chat and what talks to it | Every change works for B2C (one shared homeserver) and for each organization (its own homeserver): a person named by full Matrix ID or uuid with organization, homeserver found from their domain, organization read from the SSO or the directory, refusals logged, checked at every entry of a shared service, both deployment paths, tests with the same localpart in two organizations, the PR says what each mode does |
 
 ### Planned
 
@@ -181,6 +182,7 @@ twake-guidelines/
 │   └── twake-decisions/SKILL.md
 │   └── twake-ux/SKILL.md
 │   └── twake-before-coding/SKILL.md
+│   └── twake-chat-b2b-b2c/SKILL.md
 ├── README.md
 └── LICENSE
 ```
